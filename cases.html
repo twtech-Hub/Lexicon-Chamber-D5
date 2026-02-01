@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Judgments & Precedents | Lexicon Chambers</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@300;400;700;900&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        charcoal: { 900: '#1c1c1c', 800: '#2d2d2d' },
+                        gold: { 600: '#D4AF37', 700: '#AA8C2C', 100: '#F9F1D8' },
+                        stone: { 50: '#fafaf9', 100: '#f5f5f4', 200: '#e7e5e4' }
+                    },
+                    fontFamily: {
+                        serif: ['Merriweather', 'serif'],
+                        sans: ['Lato', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .case-details { max-height: 0; overflow: hidden; transition: max-height 0.6s cubic-bezier(0, 1, 0, 1); }
+        .case-details.open { max-height: 1000px; transition: max-height 0.6s ease-in-out; }
+        .icon-rotate { transition: transform 0.3s ease; }
+        .icon-rotate.open { transform: rotate(180deg); }
+        .filter-btn.active { background-color: #1c1c1c; color: white; border-color: #1c1c1c; }
+    </style>
+</head>
+<body class="font-sans text-charcoal-800 bg-stone-50 antialiased selection:bg-gold-600 selection:text-white">
+
+    <div class="bg-charcoal-900 text-stone-200 py-3 border-b border-charcoal-800">
+        <div class="container mx-auto px-6 flex flex-col md:flex-row justify-between items-center text-xs tracking-widest uppercase">
+            <div class="flex gap-6 mb-2 md:mb-0">
+                <span><i class="fas fa-gavel text-gold-600 mr-2"></i>Est. 1995</span>
+                <span><i class="fas fa-map-marker-alt text-gold-600 mr-2"></i>Motijheel, Dhaka</span>
+            </div>
+            <div class="flex gap-6">
+                <a href="#" class="hover:text-gold-600 transition">Emergency Bail: +880 1711-000000</a>
+                <span class="text-charcoal-800">|</span>
+                <a href="#" class="hover:text-gold-600 transition">Client Portal</a>
+            </div>
+        </div>
+    </div>
+
+    <nav id="navbar" class="bg-white sticky top-0 z-50 shadow-lg border-t-4 border-gold-600 transition-all duration-300">
+        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <div class="flex items-center gap-3 group cursor-pointer" onclick="window.location.href='index.html'">
+                <div class="w-12 h-12 bg-charcoal-900 text-gold-600 flex items-center justify-center text-2xl font-serif font-bold rounded-sm border border-gold-600 group-hover:bg-gold-600 group-hover:text-white transition">L</div>
+                <div>
+                    <h1 class="font-serif text-2xl text-charcoal-900 font-black leading-none tracking-tight">LEXICON</h1>
+                    <p class="text-[10px] text-gold-700 tracking-[0.3em] uppercase font-bold">Chambers & Partners</p>
+                </div>
+            </div>
+            <ul class="hidden md:flex gap-8 text-xs font-bold text-charcoal-900 uppercase tracking-widest items-center">
+                <li><a href="index.html" class="hover:text-gold-600 transition">Home</a></li>
+                <li><a href="about.html" class="hover:text-gold-600 transition">The Chamber</a></li>
+                <li><a href="services.html" class="hover:text-gold-600 transition">Practice</a></li>
+                <li><a href="team.html" class="hover:text-gold-600 transition">Panel</a></li>
+                <li><a href="cases.html" class="text-gold-600 border-b-2 border-gold-600 pb-1">Judgments</a></li>
+                <li><a href="booking.html" class="px-6 py-3 bg-charcoal-900 text-white hover:bg-gold-600 transition">Book Consultation</a></li>
+            </ul>
+            <button id="mobileBtn" class="md:hidden text-2xl text-charcoal-900"><i class="fas fa-bars"></i></button>
+        </div>
+        <div id="mobileMenu" class="hidden bg-charcoal-900 text-white p-6 md:hidden border-t border-gold-600">
+            <ul class="space-y-4 text-center uppercase text-sm tracking-widest">
+                <li><a href="index.html" class="block">Home</a></li>
+                <li><a href="cases.html" class="block text-gold-600">Judgments</a></li>
+                <li><a href="booking.html" class="block bg-gold-600 text-charcoal-900 py-2 font-bold mt-4">Book Now</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <header class="bg-charcoal-900 py-24 text-center text-white px-6 relative">
+        <div class="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')] opacity-10"></div>
+        <div class="relative z-10 max-w-4xl mx-auto animate-fade-in-up">
+            <i class="fas fa-balance-scale-right text-5xl text-gold-600 mb-6"></i>
+            <h1 class="font-serif text-4xl md:text-5xl font-black mb-6">Judgments & Precedents</h1>
+            <p class="text-stone-300 text-lg font-light leading-relaxed">
+                A selection of landmark victories and reported cases that define our legacy in the Supreme Court of Bangladesh.
+            </p>
+        </div>
+    </header>
+
+    <section class="py-12 px-6 bg-white border-b border-stone-200 relative z-20 -mt-10 mx-6 shadow-lg max-w-6xl md:mx-auto">
+        <div class="grid md:grid-cols-3 gap-8 text-center divide-x divide-stone-200">
+            <div class="p-4">
+                <div class="text-4xl font-serif font-bold text-charcoal-900 mb-2">500 Cr+</div>
+                <p class="text-xs font-bold text-gold-700 uppercase tracking-widest">BDT Recovered (Banking)</p>
+            </div>
+            <div class="p-4">
+                <div class="text-4xl font-serif font-bold text-charcoal-900 mb-2">95%</div>
+                <p class="text-xs font-bold text-gold-700 uppercase tracking-widest">Writ Success Rate</p>
+            </div>
+            <div class="p-4">
+                <div class="text-4xl font-serif font-bold text-charcoal-900 mb-2">12+</div>
+                <p class="text-xs font-bold text-gold-700 uppercase tracking-widest">DLR Reported Cases</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 px-6 bg-stone-50">
+        <div class="container mx-auto max-w-6xl flex flex-col md:flex-row items-center gap-12 bg-white shadow-sm border border-stone-200 p-8 md:p-12 relative overflow-hidden">
+            <div class="absolute top-0 right-0 w-32 h-32 bg-gold-600 transform rotate-45 translate-x-16 -translate-y-16"></div>
+            <div class="md:w-1/2">
+                <div class="inline-block bg-charcoal-900 text-white px-4 py-1 text-[10px] font-bold uppercase tracking-widest mb-6">Case of the Decade</div>
+                <h2 class="font-serif text-3xl font-bold text-charcoal-900 mb-6">The "Buriganga River" Restoration</h2>
+                <p class="text-stone-600 leading-relaxed mb-6 font-light">
+                    In a historic Public Interest Litigation (PIL), Lexicon Chambers represented environmental groups against industrial polluters. The High Court Division issued a landmark judgment mandating the relocation of tannery industries from Hazaribagh, setting a new precedent for environmental law in Bangladesh.
+                </p>
+                <div class="grid grid-cols-2 gap-6 mb-8 border-t border-stone-100 pt-6">
+                    <div>
+                        <h4 class="font-bold text-charcoal-900 text-sm uppercase">Court</h4>
+                        <p class="text-xs text-stone-500 mt-1">High Court Division (Writ)</p>
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-charcoal-900 text-sm uppercase">Impact</h4>
+                        <p class="text-xs text-stone-500 mt-1">National Environmental Policy Shift</p>
+                    </div>
+                </div>
+            </div>
+            <div class="md:w-1/2">
+                <img src="https://images.unsplash.com/photo-1590240212739-2a9121a8d56b?q=80&w=1000" class="w-full h-80 object-cover grayscale shadow-lg border-4 border-stone-100">
+            </div>
+        </div>
+    </section>
+
+    <section class="py-12 px-6 bg-white border-b border-stone-200 sticky top-[80px] z-30 shadow-sm">
+        <div class="container mx-auto text-center">
+            <h2 class="font-serif text-2xl text-charcoal-900 font-bold mb-6">Case Archive</h2>
+            <div class="flex flex-wrap justify-center gap-4">
+                <button onclick="filterCases('all')" class="filter-btn active border border-stone-300 px-6 py-2 text-xs font-bold uppercase tracking-widest hover:bg-charcoal-900 hover:text-white transition">All Cases</button>
+                <button onclick="filterCases('corporate')" class="filter-btn border border-stone-300 px-6 py-2 text-xs font-bold uppercase tracking-widest hover:bg-charcoal-900 hover:text-white transition">Corporate</button>
+                <button onclick="filterCases('civil')" class="filter-btn border border-stone-300 px-6 py-2 text-xs font-bold uppercase tracking-widest hover:bg-charcoal-900 hover:text-white transition">Civil & Land</button>
+                <button onclick="filterCases('criminal')" class="filter-btn border border-stone-300 px-6 py-2 text-xs font-bold uppercase tracking-widest hover:bg-charcoal-900 hover:text-white transition">Criminal</button>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-20 px-6 bg-stone-50 min-h-[600px]">
+        <div class="container mx-auto max-w-5xl space-y-6" id="case-container">
+            
+            <div class="case-item bg-white border border-stone-200 shadow-sm hover:border-gold-600 transition duration-300" data-category="corporate">
+                <div class="p-8 cursor-pointer flex flex-col md:flex-row justify-between items-center" onclick="toggleCase(this)">
+                    <div class="flex-1">
+                        <div class="flex items-center gap-4 mb-3">
+                            <span class="bg-charcoal-900 text-white text-[10px] px-2 py-1 uppercase font-bold tracking-widest">Banking Law</span>
+                            <span class="text-stone-500 text-xs font-bold uppercase">Artha Rin Adalat</span>
+                        </div>
+                        <h3 class="font-serif text-xl font-bold text-charcoal-900">50 Crore BDT Syndicated Loan Recovery</h3>
+                    </div>
+                    <div class="mt-4 md:mt-0 flex items-center gap-4">
+                        <span class="text-gold-700 font-bold text-xs uppercase tracking-widest">Judgment for Plaintiff</span>
+                        <i class="fas fa-chevron-down text-charcoal-900 icon-rotate"></i>
+                    </div>
+                </div>
+                <div class="case-details bg-stone-50 border-t border-stone-200">
+                    <div class="p-8 grid md:grid-cols-2 gap-12">
+                        <div>
+                            <h4 class="font-bold text-charcoal-900 text-sm uppercase mb-3">The Challenge</h4>
+                            <p class="text-stone-600 text-sm leading-relaxed">
+                                A major textile group defaulted on a syndicated loan led by our client (a Private Bank). The debtor filed multiple interlocutory applications to stall the auction of mortgaged property in Gazipur.
+                            </p>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-charcoal-900 text-sm uppercase mb-3">Legal Strategy</h4>
+                            <p class="text-stone-600 text-sm leading-relaxed">
+                                We invoked Section 33 of the Artha Rin Adalat Ain, 2003. We proved that the debtor failed to deposit the mandatory percentage of the decreed amount required to file an appeal. The court dismissed their objections, and the auction proceeded.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="case-item bg-white border border-stone-200 shadow-sm hover:border-gold-600 transition duration-300" data-category="civil">
+                <div class="p-8 cursor-pointer flex flex-col md:flex-row justify-between items-center" onclick="toggleCase(this)">
+                    <div class="flex-1">
+                        <div class="flex items-center gap-4 mb-3">
+                            <span class="bg-charcoal-900 text-white text-[10px] px-2 py-1 uppercase font-bold tracking-widest">Property Law</span>
+                            <span class="text-stone-500 text-xs font-bold uppercase">District Judge Court, Dhaka</span>
+                        </div>
+                        <h3 class="font-serif text-xl font-bold text-charcoal-900">Restoration of Ancestral Home in Gulshan</h3>
+                    </div>
+                    <div class="mt-4 md:mt-0 flex items-center gap-4">
+                        <span class="text-gold-700 font-bold text-xs uppercase tracking-widest">Decree Executed</span>
+                        <i class="fas fa-chevron-down text-charcoal-900 icon-rotate"></i>
+                    </div>
+                </div>
+                <div class="case-details bg-stone-50 border-t border-stone-200">
+                    <div class="p-8 grid md:grid-cols-2 gap-12">
+                        <div>
+                            <h4 class="font-bold text-charcoal-900 text-sm uppercase mb-3">The Challenge</h4>
+                            <p class="text-stone-600 text-sm leading-relaxed">
+                                Our client, an expatriate, found their Gulshan property occupied by a developer claiming ownership via a fraudulent Power of Attorney (PoA).
+                            </p>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-charcoal-900 text-sm uppercase mb-3">Legal Strategy</h4>
+                            <p class="text-stone-600 text-sm leading-relaxed">
+                                We conducted a forensic verification at the Sub-Registry Office, proving the PoA was forged. We filed a Title Suit and subsequently a mandatory injunction. The court ruled in our favor, and possession was restored via police assistance.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="case-item bg-white border border-stone-200 shadow-sm hover:border-gold-600 transition duration-300" data-category="criminal">
+                <div class="p-8 cursor-pointer flex flex-col md:flex-row justify-between items-center" onclick="toggleCase(this)">
+                    <div class="flex-1">
+                        <div class="flex items-center gap-4 mb-3">
+                            <span class="bg-charcoal-900 text-white text-[10px] px-2 py-1 uppercase font-bold tracking-widest">White Collar Crime</span>
+                            <span class="text-stone-500 text-xs font-bold uppercase">High Court Division</span>
+                        </div>
+                        <h3 class="font-serif text-xl font-bold text-charcoal-900">Quashing of Cheque Dishonor Case</h3>
+                    </div>
+                    <div class="mt-4 md:mt-0 flex items-center gap-4">
+                        <span class="text-gold-700 font-bold text-xs uppercase tracking-widest">Proceedings Quashed</span>
+                        <i class="fas fa-chevron-down text-charcoal-900 icon-rotate"></i>
+                    </div>
+                </div>
+                <div class="case-details bg-stone-50 border-t border-stone-200">
+                    <div class="p-8 grid md:grid-cols-2 gap-12">
+                        <div>
+                            <h4 class="font-bold text-charcoal-900 text-sm uppercase mb-3">The Challenge</h4>
+                            <p class="text-stone-600 text-sm leading-relaxed">
+                                A corporate director was falsely accused under Section 138 of the NI Act for a cheque that was issued as a "Security Cheque" years prior, not for a specific debt.
+                            </p>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-charcoal-900 text-sm uppercase mb-3">Legal Strategy</h4>
+                            <p class="text-stone-600 text-sm leading-relaxed">
+                                We filed an application under Section 561A of the CrPC. We cited the precedent of *Khondoker Mahtabuddin vs State*, arguing that a security cheque cannot be the basis for prosecution without a crystallized debt. The High Court agreed and quashed the case.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="case-item bg-white border border-stone-200 shadow-sm hover:border-gold-600 transition duration-300" data-category="corporate">
+                <div class="p-8 cursor-pointer flex flex-col md:flex-row justify-between items-center" onclick="toggleCase(this)">
+                    <div class="flex-1">
+                        <div class="flex items-center gap-4 mb-3">
+                            <span class="bg-charcoal-900 text-white text-[10px] px-2 py-1 uppercase font-bold tracking-widest">M&A</span>
+                            <span class="text-stone-500 text-xs font-bold uppercase">RJSC & BIDA</span>
+                        </div>
+                        <h3 class="font-serif text-xl font-bold text-charcoal-900">Cross-Border Merger of Tech Firm</h3>
+                    </div>
+                    <div class="mt-4 md:mt-0 flex items-center gap-4">
+                        <span class="text-gold-700 font-bold text-xs uppercase tracking-widest">Deal Closed</span>
+                        <i class="fas fa-chevron-down text-charcoal-900 icon-rotate"></i>
+                    </div>
+                </div>
+                <div class="case-details bg-stone-50 border-t border-stone-200">
+                    <div class="p-8 grid md:grid-cols-2 gap-12">
+                        <div>
+                            <h4 class="font-bold text-charcoal-900 text-sm uppercase mb-3">The Challenge</h4>
+                            <p class="text-stone-600 text-sm leading-relaxed">
+                                Facilitating the acquisition of a Bangladeshi software company by a US entity, involving complex share transfer regulations and profit repatriation permissions.
+                            </p>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-charcoal-900 text-sm uppercase mb-3">Legal Strategy</h4>
+                            <p class="text-stone-600 text-sm leading-relaxed">
+                                We navigated the RJSC for share transfer approval and obtained 18A permission from Bangladesh Bank. We also structured the Employment Agreements to align with local Labor Law while protecting IP rights.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <section class="py-24 px-6 bg-charcoal-900 text-white">
+        <div class="container mx-auto text-center">
+            <h2 class="font-serif text-3xl font-bold mb-12">Anatomy of a Victory</h2>
+            <div class="grid md:grid-cols-4 gap-8 relative">
+                <div class="absolute top-1/2 left-0 w-full h-px bg-charcoal-800 -z-0 hidden md:block"></div>
+                <div class="relative z-10 bg-charcoal-900 p-4">
+                    <div class="w-12 h-12 bg-gold-600 rounded-full flex items-center justify-center text-charcoal-900 font-bold text-lg mx-auto mb-4 border-4 border-charcoal-800">1</div>
+                    <h4 class="font-serif font-bold mb-2">Evidence</h4>
+                    <p class="text-xs text-stone-400">Forensic collection of deeds and contracts.</p>
+                </div>
+                <div class="relative z-10 bg-charcoal-900 p-4">
+                    <div class="w-12 h-12 bg-gold-600 rounded-full flex items-center justify-center text-charcoal-900 font-bold text-lg mx-auto mb-4 border-4 border-charcoal-800">2</div>
+                    <h4 class="font-serif font-bold mb-2">Precedent</h4>
+                    <p class="text-xs text-stone-400">Deep research into DLR and BCR reports.</p>
+                </div>
+                <div class="relative z-10 bg-charcoal-900 p-4">
+                    <div class="w-12 h-12 bg-gold-600 rounded-full flex items-center justify-center text-charcoal-900 font-bold text-lg mx-auto mb-4 border-4 border-charcoal-800">3</div>
+                    <h4 class="font-serif font-bold mb-2">Argument</h4>
+                    <p class="text-xs text-stone-400">Articulate presentation in the High Court.</p>
+                </div>
+                <div class="relative z-10 bg-charcoal-900 p-4">
+                    <div class="w-12 h-12 bg-gold-600 rounded-full flex items-center justify-center text-charcoal-900 font-bold text-lg mx-auto mb-4 border-4 border-charcoal-800">4</div>
+                    <h4 class="font-serif font-bold mb-2">Result</h4>
+                    <p class="text-xs text-stone-400">Securing the Decree and Execution.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-20 px-6 bg-white border-b border-stone-200">
+        <div class="container mx-auto max-w-4xl text-center">
+            <i class="fas fa-quote-left text-5xl text-stone-200 mb-8"></i>
+            <blockquote class="font-serif text-2xl text-charcoal-900 italic leading-relaxed mb-8">
+                "We had lost hope after the District Court verdict. Lexicon Chambers took our case to the High Court Division and turned the tide completely. Their knowledge of the Civil Procedure Code is unmatched."
+            </blockquote>
+            <cite class="text-xs font-bold text-gold-700 uppercase tracking-widest not-italic">- Chairman, Orion Properties Ltd.</cite>
+        </div>
+    </section>
+
+    <section class="py-16 px-6 bg-stone-100">
+        <div class="container mx-auto text-center">
+            <h3 class="font-serif text-xl font-bold text-charcoal-900 mb-8">Sectors We Protect</h3>
+            <div class="flex flex-wrap justify-center gap-6 opacity-70">
+                <span class="border border-charcoal-800 px-4 py-2 text-xs uppercase font-bold">Banking</span>
+                <span class="border border-charcoal-800 px-4 py-2 text-xs uppercase font-bold">Real Estate</span>
+                <span class="border border-charcoal-800 px-4 py-2 text-xs uppercase font-bold">Pharmaceuticals</span>
+                <span class="border border-charcoal-800 px-4 py-2 text-xs uppercase font-bold">Logistics</span>
+                <span class="border border-charcoal-800 px-4 py-2 text-xs uppercase font-bold">Manufacturing</span>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-10 px-6 bg-white border-t border-stone-200">
+        <div class="container mx-auto max-w-3xl text-center">
+            <p class="text-[10px] text-stone-400 leading-relaxed uppercase tracking-wide">
+                Disclaimer: The case results mentioned above are illustrative of our past performance. Outcome varies based on the specific facts of each case and the prevailing laws of Bangladesh. Past results do not guarantee future success.
+            </p>
+        </div>
+    </section>
+
+    <section class="py-20 px-6 bg-gold-600 text-center">
+        <h2 class="font-serif text-3xl font-bold text-charcoal-900 mb-4">Facing a Legal Challenge?</h2>
+        <p class="text-charcoal-900 mb-8">Let us review your case merits.</p>
+        <a href="booking.html" class="inline-block bg-charcoal-900 text-white px-10 py-4 font-bold uppercase tracking-widest hover:bg-white hover:text-charcoal-900 transition shadow-xl">Schedule Case Review</a>
+    </section>
+
+    <footer class="bg-charcoal-900 text-stone-400 pt-16 pb-8 border-t border-charcoal-800">
+        <div class="container mx-auto px-6 grid md:grid-cols-4 gap-12 mb-12">
+            <div>
+                <div class="text-2xl font-serif font-bold text-white mb-4">LEXICON</div>
+                <p class="text-xs leading-relaxed mb-6">A premier law chamber in Bangladesh.</p>
+            </div>
+            <div>
+                <h4 class="text-white font-bold mb-6 uppercase tracking-widest text-xs">Practice Areas</h4>
+                <ul class="space-y-2 text-xs">
+                    <li><a href="services.html" class="hover:text-gold-600">Corporate Law</a></li>
+                    <li><a href="services.html" class="hover:text-gold-600">Criminal Defense</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="text-white font-bold mb-6 uppercase tracking-widest text-xs">Quick Links</h4>
+                <ul class="space-y-2 text-xs">
+                    <li><a href="about.html" class="hover:text-gold-600">About Us</a></li>
+                    <li><a href="team.html" class="hover:text-gold-600">Our Panel</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="text-white font-bold mb-6 uppercase tracking-widest text-xs">Contact</h4>
+                <ul class="space-y-4 text-xs">
+                    <li class="flex gap-3"><i class="fas fa-map-marker-alt text-gold-600"></i> Motijheel C/A, Dhaka</li>
+                    <li class="flex gap-3"><i class="fas fa-phone text-gold-600"></i> +880 2 955-0000</li>
+                </ul>
+            </div>
+        </div>
+        <div class="container mx-auto px-6 border-t border-charcoal-800 pt-8 text-[10px] uppercase tracking-widest text-center">
+            <p>© 2026 Lexicon Chambers. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // 1. Mobile Menu
+        document.getElementById('mobileBtn').addEventListener('click', () => {
+            document.getElementById('mobileMenu').classList.toggle('hidden');
+        });
+
+        // 2. Accordion Logic
+        function toggleCase(element) {
+            const details = element.nextElementSibling;
+            const icon = element.querySelector('i');
+            
+            // Close all others
+            document.querySelectorAll('.case-details').forEach(el => {
+                if(el !== details) el.classList.remove('open');
+            });
+            document.querySelectorAll('.icon-rotate').forEach(el => {
+                if(el !== icon) el.classList.remove('open');
+            });
+
+            // Toggle Current
+            details.classList.toggle('open');
+            icon.classList.toggle('open');
+        }
+
+        // 3. Filter Logic
+        function filterCases(category) {
+            // Button Styles
+            document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+
+            // Item Display
+            const items = document.querySelectorAll('.case-item');
+            items.forEach(item => {
+                if (category === 'all' || item.getAttribute('data-category') === category) {
+                    item.style.display = 'block';
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+        }
+    </script>
+</body>
+</html>

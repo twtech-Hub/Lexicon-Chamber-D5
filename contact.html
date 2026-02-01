@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Registry | Lexicon Chambers</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@300;400;700;900&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        charcoal: { 900: '#1c1c1c', 800: '#2d2d2d' },
+                        gold: { 600: '#D4AF37', 700: '#AA8C2C', 100: '#F9F1D8' },
+                        stone: { 50: '#fafaf9', 100: '#f5f5f4', 200: '#e7e5e4' }
+                    },
+                    fontFamily: {
+                        serif: ['Merriweather', 'serif'],
+                        sans: ['Lato', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .map-container iframe { filter: grayscale(100%) contrast(1.2); }
+        .contact-input:focus { border-color: #D4AF37; box-shadow: 0 0 0 1px #D4AF37; }
+        .tab-active { background-color: #1c1c1c; color: white; border-color: #1c1c1c; }
+    </style>
+</head>
+<body class="font-sans text-charcoal-800 bg-stone-50 antialiased selection:bg-gold-600 selection:text-white">
+
+    <div class="bg-charcoal-900 text-stone-200 py-3 border-b border-charcoal-800">
+        <div class="container mx-auto px-6 flex flex-col md:flex-row justify-between items-center text-xs tracking-widest uppercase">
+            <div class="flex gap-6 mb-2 md:mb-0">
+                <span><i class="fas fa-gavel text-gold-600 mr-2"></i>Est. 1995</span>
+                <span><i class="fas fa-map-marker-alt text-gold-600 mr-2"></i>Motijheel, Dhaka</span>
+            </div>
+            <div class="flex gap-6">
+                <a href="#" class="hover:text-gold-600 transition">Emergency Bail: +880 1711-000000</a>
+                <span class="text-charcoal-800">|</span>
+                <a href="#" class="hover:text-gold-600 transition">Client Portal</a>
+            </div>
+        </div>
+    </div>
+
+    <nav id="navbar" class="bg-white sticky top-0 z-50 shadow-lg border-t-4 border-gold-600 transition-all duration-300">
+        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <div class="flex items-center gap-3 group cursor-pointer" onclick="window.location.href='index.html'">
+                <div class="w-12 h-12 bg-charcoal-900 text-gold-600 flex items-center justify-center text-2xl font-serif font-bold rounded-sm border border-gold-600 group-hover:bg-gold-600 group-hover:text-white transition">L</div>
+                <div>
+                    <h1 class="font-serif text-2xl text-charcoal-900 font-black leading-none tracking-tight">LEXICON</h1>
+                    <p class="text-[10px] text-gold-700 tracking-[0.3em] uppercase font-bold">Chambers & Partners</p>
+                </div>
+            </div>
+            <ul class="hidden md:flex gap-8 text-xs font-bold text-charcoal-900 uppercase tracking-widest items-center">
+                <li><a href="index.html" class="hover:text-gold-600 transition">Home</a></li>
+                <li><a href="about.html" class="hover:text-gold-600 transition">The Chamber</a></li>
+                <li><a href="services.html" class="hover:text-gold-600 transition">Practice</a></li>
+                <li><a href="team.html" class="hover:text-gold-600 transition">Panel</a></li>
+                <li><a href="cases.html" class="hover:text-gold-600 transition">Judgments</a></li>
+                <li><a href="booking.html" class="px-6 py-3 bg-charcoal-900 text-white hover:bg-gold-600 transition">Book Consultation</a></li>
+            </ul>
+            <button id="mobileBtn" class="md:hidden text-2xl text-charcoal-900"><i class="fas fa-bars"></i></button>
+        </div>
+        <div id="mobileMenu" class="hidden bg-charcoal-900 text-white p-6 md:hidden border-t border-gold-600">
+            <ul class="space-y-4 text-center uppercase text-sm tracking-widest">
+                <li><a href="index.html" class="block">Home</a></li>
+                <li><a href="contact.html" class="block text-gold-600">Contact</a></li>
+                <li><a href="booking.html" class="block bg-gold-600 text-charcoal-900 py-2 font-bold mt-4">Book Now</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <header class="bg-charcoal-900 py-24 text-center text-white px-6 relative overflow-hidden">
+        <div class="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')] opacity-10"></div>
+        <div class="relative z-10 max-w-4xl mx-auto">
+            <h1 class="font-serif text-4xl md:text-5xl font-black mb-6">Chamber Registry</h1>
+            <div class="w-24 h-1 bg-gold-600 mx-auto mb-6"></div>
+            <p class="text-stone-300 text-lg font-light">
+                Official channels of communication for Lexicon Chambers.
+            </p>
+        </div>
+    </header>
+
+    <section class="py-16 px-6 bg-white -mt-10 relative z-20">
+        <div class="container mx-auto max-w-6xl grid md:grid-cols-3 gap-8">
+            <div class="bg-white p-8 shadow-lg border-t-4 border-gold-600 text-center group hover:-translate-y-2 transition duration-300">
+                <div class="w-16 h-16 bg-stone-100 rounded-full flex items-center justify-center mx-auto mb-6 group-hover:bg-charcoal-900 group-hover:text-gold-600 transition">
+                    <i class="fas fa-map-marker-alt text-2xl"></i>
+                </div>
+                <h3 class="font-serif text-xl font-bold text-charcoal-900 mb-2">Principal Chamber</h3>
+                <p class="text-stone-600 text-sm leading-relaxed">
+                    House 12, Road 5,<br>Motijheel C/A, Dhaka-1000<br>Bangladesh
+                </p>
+            </div>
+            <div class="bg-white p-8 shadow-lg border-t-4 border-charcoal-900 text-center group hover:-translate-y-2 transition duration-300">
+                <div class="w-16 h-16 bg-stone-100 rounded-full flex items-center justify-center mx-auto mb-6 group-hover:bg-charcoal-900 group-hover:text-gold-600 transition">
+                    <i class="fas fa-phone-alt text-2xl"></i>
+                </div>
+                <h3 class="font-serif text-xl font-bold text-charcoal-900 mb-2">Telephone</h3>
+                <p class="text-stone-600 text-sm leading-relaxed">
+                    <span class="block font-bold text-charcoal-900">+880 2 955-0000</span> (General)<br>
+                    <span class="block mt-1">+880 2 955-0001</span> (Fax)
+                </p>
+            </div>
+            <div class="bg-white p-8 shadow-lg border-t-4 border-gold-600 text-center group hover:-translate-y-2 transition duration-300">
+                <div class="w-16 h-16 bg-stone-100 rounded-full flex items-center justify-center mx-auto mb-6 group-hover:bg-charcoal-900 group-hover:text-gold-600 transition">
+                    <i class="fas fa-envelope text-2xl"></i>
+                </div>
+                <h3 class="font-serif text-xl font-bold text-charcoal-900 mb-2">Electronic Mail</h3>
+                <p class="text-stone-600 text-sm leading-relaxed">
+                    info@lexiconchambers.bd<br>
+                    clerks@lexiconchambers.bd
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <section class="bg-stone-100 py-12 px-6 border-y border-stone-200">
+        <div class="container mx-auto flex flex-col md:flex-row justify-between items-center gap-6">
+            <div class="flex items-center gap-6">
+                <div class="w-12 h-12 bg-red-700 text-white flex items-center justify-center rounded-sm animate-pulse">
+                    <i class="fas fa-siren-on text-xl"></i> <i class="fas fa-exclamation-triangle"></i>
+                </div>
+                <div>
+                    <h4 class="font-serif text-xl font-bold text-charcoal-900">24/7 Criminal Bail Support</h4>
+                    <p class="text-xs text-stone-500 uppercase tracking-widest">For arrest warrants and police custody matters only.</p>
+                </div>
+            </div>
+            <a href="tel:+8801711000000" class="text-2xl font-black text-red-700 tracking-widest border-2 border-red-700 px-6 py-2 hover:bg-red-700 hover:text-white transition">
+                +880 1711-000000
+            </a>
+        </div>
+    </section>
+
+    <section class="py-20 px-6 bg-white">
+        <div class="container mx-auto max-w-6xl">
+            <div class="text-center mb-10">
+                <h2 class="font-serif text-3xl font-bold text-charcoal-900 mb-6">Our Locations</h2>
+                <div class="flex justify-center gap-4">
+                    <button onclick="switchMap('chamber')" id="btn-chamber" class="tab-active px-6 py-2 border border-charcoal-900 text-xs font-bold uppercase tracking-widest transition">Motijheel Chamber</button>
+                    <button onclick="switchMap('court')" id="btn-court" class="px-6 py-2 border border-charcoal-900 text-charcoal-900 text-xs font-bold uppercase tracking-widest hover:bg-stone-100 transition">Supreme Court Office</button>
+                </div>
+            </div>
+
+            <div class="h-96 w-full bg-stone-200 map-container relative border-4 border-stone-100 shadow-xl">
+                <div id="map-chamber" class="absolute inset-0 w-full h-full">
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3652.578672937746!2d90.41968931536242!3d23.72674989560464!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3755b85a375338d9%3A0x633513c7a5642674!2sMotijheel%20C%2FA%2C%20Dhaka!5e0!3m2!1sen!2sbd!4v1645000000000!5m2!1sen!2sbd" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+                </div>
+                <div id="map-court" class="absolute inset-0 w-full h-full hidden">
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3652.732431671952!2d90.4031033153623!3d23.72124789580667!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3755b8e90a449e4f%3A0xb7092a9c25197fa4!2sSupreme%20Court%20of%20Bangladesh!5e0!3m2!1sen!2sbd!4v1645000000000!5m2!1sen!2sbd" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-20 px-6 bg-stone-50">
+        <div class="container mx-auto max-w-4xl">
+            <div class="bg-white p-12 shadow-xl border-t-8 border-charcoal-900">
+                <h3 class="font-serif text-2xl font-bold text-charcoal-900 mb-2">General Inquiry</h3>
+                <p class="text-stone-500 text-xs mb-8 uppercase tracking-widest">For non-urgent matters and press inquiries.</p>
+                
+                <form class="space-y-6">
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <input type="text" placeholder="Full Name" class="contact-input w-full p-4 bg-stone-50 border border-stone-200 outline-none transition">
+                        <input type="email" placeholder="Email Address" class="contact-input w-full p-4 bg-stone-50 border border-stone-200 outline-none transition">
+                    </div>
+                    <input type="text" placeholder="Subject (e.g., Internship, Vendor Proposal)" class="contact-input w-full p-4 bg-stone-50 border border-stone-200 outline-none transition">
+                    <textarea rows="5" placeholder="Message" class="contact-input w-full p-4 bg-stone-50 border border-stone-200 outline-none transition"></textarea>
+                    
+                    <div class="flex justify-end">
+                        <button class="bg-charcoal-900 text-white px-10 py-4 font-bold uppercase tracking-widest hover:bg-gold-600 transition text-xs">Send Message</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-16 px-6 bg-white border-t border-stone-200">
+        <div class="container mx-auto max-w-5xl">
+            <h3 class="font-serif text-xl font-bold text-center mb-10 text-charcoal-900">Departmental Contacts</h3>
+            <div class="grid md:grid-cols-3 gap-8 text-center text-sm">
+                <div class="p-6 border border-stone-100 hover:border-gold-600 transition">
+                    <h4 class="font-bold text-charcoal-900 uppercase tracking-widest mb-2">Corporate Wing</h4>
+                    <a href="mailto:corporate@lexiconchambers.bd" class="text-stone-600 hover:text-gold-600">corporate@lexiconchambers.bd</a>
+                </div>
+                <div class="p-6 border border-stone-100 hover:border-gold-600 transition">
+                    <h4 class="font-bold text-charcoal-900 uppercase tracking-widest mb-2">Litigation Wing</h4>
+                    <a href="mailto:litigation@lexiconchambers.bd" class="text-stone-600 hover:text-gold-600">litigation@lexiconchambers.bd</a>
+                </div>
+                <div class="p-6 border border-stone-100 hover:border-gold-600 transition">
+                    <h4 class="font-bold text-charcoal-900 uppercase tracking-widest mb-2">Billing & Accounts</h4>
+                    <a href="mailto:accounts@lexiconchambers.bd" class="text-stone-600 hover:text-gold-600">accounts@lexiconchambers.bd</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-16 px-6 bg-stone-100">
+        <div class="container mx-auto max-w-4xl grid md:grid-cols-2 gap-12">
+            <div>
+                <h4 class="font-serif text-xl font-bold text-charcoal-900 mb-4">Arrival & Parking</h4>
+                <p class="text-stone-600 text-sm leading-relaxed mb-4">
+                    Secure underground parking is available for clients at City Centre, Motijheel (Level B2). Please present your appointment confirmation to security.
+                </p>
+            </div>
+            <div>
+                <h4 class="font-serif text-xl font-bold text-charcoal-900 mb-4">Metrorail Access</h4>
+                <p class="text-stone-600 text-sm leading-relaxed mb-4">
+                    We are located 5 minutes walking distance from the <strong>Motijheel Metro Station</strong> (MRT Line 6). Exit towards the Shapla Chattar circle.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-16 px-6 bg-charcoal-900 text-white text-center">
+        <div class="container mx-auto">
+            <h3 class="font-serif text-2xl font-bold mb-4">Careers at Lexicon</h3>
+            <p class="text-stone-400 text-sm mb-8">Aspiring to join the Bar? Send your CV to our HR department.</p>
+            <a href="mailto:hr@lexiconchambers.bd" class="text-gold-600 font-bold border-b border-gold-600 pb-1 hover:text-white transition uppercase text-xs tracking-widest">hr@lexiconchambers.bd</a>
+        </div>
+    </section>
+
+    <section class="py-12 px-6 bg-white text-center border-t border-stone-200">
+        <div class="flex justify-center gap-8 text-2xl text-charcoal-900">
+            <a href="#" class="hover:text-gold-600 transition"><i class="fab fa-linkedin"></i></a>
+            <a href="#" class="hover:text-gold-600 transition"><i class="fab fa-facebook-square"></i></a>
+            <a href="#" class="hover:text-gold-600 transition"><i class="fab fa-twitter-square"></i></a>
+        </div>
+    </section>
+
+    <section class="py-8 px-6 bg-stone-50 text-center">
+        <p class="text-[10px] text-stone-400 uppercase tracking-widest max-w-2xl mx-auto">
+            Communication via this website does not constitute an attorney-client relationship. Please do not send confidential information until an engagement letter is signed.
+        </p>
+    </section>
+
+    <footer class="bg-charcoal-900 text-stone-400 pt-16 pb-8 border-t border-charcoal-800">
+        <div class="container mx-auto px-6 text-center text-xs">
+            <p>&copy; 2026 Lexicon Chambers. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // 1. Mobile Menu
+        document.getElementById('mobileBtn').addEventListener('click', () => {
+            document.getElementById('mobileMenu').classList.toggle('hidden');
+        });
+
+        // 2. Map Switcher
+        function switchMap(location) {
+            const btnChamber = document.getElementById('btn-chamber');
+            const btnCourt = document.getElementById('btn-court');
+            const mapChamber = document.getElementById('map-chamber');
+            const mapCourt = document.getElementById('map-court');
+
+            if (location === 'chamber') {
+                btnChamber.classList.add('tab-active', 'bg-charcoal-900', 'text-white');
+                btnChamber.classList.remove('text-charcoal-900');
+                btnCourt.classList.remove('tab-active', 'bg-charcoal-900', 'text-white');
+                btnCourt.classList.add('text-charcoal-900');
+                
+                mapChamber.classList.remove('hidden');
+                mapCourt.classList.add('hidden');
+            } else {
+                btnCourt.classList.add('tab-active', 'bg-charcoal-900', 'text-white');
+                btnCourt.classList.remove('text-charcoal-900');
+                btnChamber.classList.remove('tab-active', 'bg-charcoal-900', 'text-white');
+                btnChamber.classList.add('text-charcoal-900');
+
+                mapCourt.classList.remove('hidden');
+                mapChamber.classList.add('hidden');
+            }
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Panel | Lexicon Chambers</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@300;400;700;900&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        charcoal: { 900: '#1c1c1c', 800: '#2d2d2d' },
+                        gold: { 600: '#D4AF37', 700: '#AA8C2C', 100: '#F9F1D8' },
+                        stone: { 50: '#fafaf9', 100: '#f5f5f4', 200: '#e7e5e4' }
+                    },
+                    fontFamily: {
+                        serif: ['Merriweather', 'serif'],
+                        sans: ['Lato', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .member-card:hover .social-links { opacity: 1; transform: translateY(0); }
+        .social-links { opacity: 0; transform: translateY(10px); transition: all 0.3s ease; }
+        .modal-open { overflow: hidden; }
+        .fade-in-modal { animation: fadeInModal 0.3s ease-out forwards; }
+        @keyframes fadeInModal { from { opacity: 0; transform: scale(0.95); } to { opacity: 1; transform: scale(1); } }
+    </style>
+</head>
+<body class="font-sans text-charcoal-800 bg-stone-50 antialiased selection:bg-gold-600 selection:text-white">
+
+    <div class="bg-charcoal-900 text-stone-200 py-3 border-b border-charcoal-800">
+        <div class="container mx-auto px-6 flex flex-col md:flex-row justify-between items-center text-xs tracking-widest uppercase">
+            <div class="flex gap-6 mb-2 md:mb-0">
+                <span><i class="fas fa-gavel text-gold-600 mr-2"></i>Est. 1995</span>
+                <span><i class="fas fa-map-marker-alt text-gold-600 mr-2"></i>Motijheel, Dhaka</span>
+            </div>
+            <div class="flex gap-6">
+                <a href="#" class="hover:text-gold-600 transition">Emergency Bail: +880 1711-000000</a>
+                <span class="text-charcoal-800">|</span>
+                <a href="#" class="hover:text-gold-600 transition">Client Portal</a>
+            </div>
+        </div>
+    </div>
+
+    <nav id="navbar" class="bg-white sticky top-0 z-50 shadow-lg border-t-4 border-gold-600 transition-all duration-300">
+        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <div class="flex items-center gap-3 group cursor-pointer" onclick="window.location.href='index.html'">
+                <div class="w-12 h-12 bg-charcoal-900 text-gold-600 flex items-center justify-center text-2xl font-serif font-bold rounded-sm border border-gold-600 group-hover:bg-gold-600 group-hover:text-white transition">L</div>
+                <div>
+                    <h1 class="font-serif text-2xl text-charcoal-900 font-black leading-none tracking-tight">LEXICON</h1>
+                    <p class="text-[10px] text-gold-700 tracking-[0.3em] uppercase font-bold">Chambers & Partners</p>
+                </div>
+            </div>
+            <ul class="hidden md:flex gap-8 text-xs font-bold text-charcoal-900 uppercase tracking-widest items-center">
+                <li><a href="index.html" class="hover:text-gold-600 transition">Home</a></li>
+                <li><a href="about.html" class="hover:text-gold-600 transition">The Chamber</a></li>
+                <li><a href="services.html" class="hover:text-gold-600 transition">Practice</a></li>
+                <li><a href="team.html" class="text-gold-600 border-b-2 border-gold-600 pb-1">Panel</a></li>
+                <li><a href="cases.html" class="hover:text-gold-600 transition">Judgments</a></li>
+                <li><a href="booking.html" class="px-6 py-3 bg-charcoal-900 text-white hover:bg-gold-600 transition">Book Consultation</a></li>
+            </ul>
+            <button id="mobileBtn" class="md:hidden text-2xl text-charcoal-900"><i class="fas fa-bars"></i></button>
+        </div>
+        <div id="mobileMenu" class="hidden bg-charcoal-900 text-white p-6 md:hidden border-t border-gold-600">
+            <ul class="space-y-4 text-center uppercase text-sm tracking-widest">
+                <li><a href="index.html" class="block">Home</a></li>
+                <li><a href="team.html" class="block text-gold-600">Our Panel</a></li>
+                <li><a href="booking.html" class="block bg-gold-600 text-charcoal-900 py-2 font-bold mt-4">Book Now</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <header class="bg-charcoal-900 py-24 text-center text-white px-6 relative">
+        <div class="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')] opacity-10"></div>
+        <div class="relative z-10 max-w-4xl mx-auto animate-fade-in-up">
+            <h1 class="font-serif text-4xl md:text-5xl font-black mb-4">Distinguished Counsel</h1>
+            <div class="w-24 h-1 bg-gold-600 mx-auto mb-6"></div>
+            <p class="text-stone-300 text-lg font-light">A coalition of Senior Advocates and Barristers dedicated to the highest standards of the Bangladesh Bar Council.</p>
+        </div>
+    </header>
+
+    <section class="py-20 px-6 bg-white border-b border-stone-200">
+        <div class="container mx-auto grid md:grid-cols-2 gap-12 items-center max-w-5xl">
+            <div class="relative group cursor-pointer" onclick="openModal('rafiq')">
+                <div class="absolute inset-0 border-4 border-gold-600 transform translate-x-4 translate-y-4 transition group-hover:translate-x-2 group-hover:translate-y-2"></div>
+                <img src="https://images.unsplash.com/photo-1556157382-97dee2dcb7bf?q=80&w=1000" class="relative z-10 w-full shadow-xl grayscale group-hover:grayscale-0 transition duration-700">
+                <div class="absolute bottom-4 left-4 z-20 bg-charcoal-900 text-white px-4 py-2 text-xs font-bold uppercase tracking-widest group-hover:bg-gold-600 transition">View Profile</div>
+            </div>
+            <div>
+                <span class="text-gold-700 font-bold uppercase tracking-widest text-xs mb-2 block">Head of Chambers</span>
+                <h2 class="font-serif text-3xl text-charcoal-900 font-bold mb-4">Barrister Rafiqul Islam</h2>
+                <p class="text-stone-500 text-sm font-bold uppercase mb-6 tracking-wide">Senior Advocate, Appellate Division</p>
+                <p class="text-charcoal-800 leading-relaxed mb-6 font-light">
+                    With over 35 years of practice, Barrister Rafiqul Islam is a former Vice President of the Supreme Court Bar Association. He specializes in Constitutional Writ Petitions and complex Admiralty suits. His arguments have set precedents in 12 reported cases in the DLR (Dhaka Law Reports).
+                </p>
+                <div class="flex gap-4">
+                    <div class="border border-stone-300 p-3 text-center min-w-[100px]">
+                        <div class="font-serif font-bold text-xl text-gold-600">35+</div>
+                        <div class="text-[10px] uppercase font-bold text-charcoal-900">Years Exp.</div>
+                    </div>
+                    <div class="border border-stone-300 p-3 text-center min-w-[100px]">
+                        <div class="font-serif font-bold text-xl text-gold-600">LLB</div>
+                        <div class="text-[10px] uppercase font-bold text-charcoal-900">London</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-10 px-6 bg-stone-50 sticky top-[80px] z-30 shadow-sm">
+        <div class="container mx-auto text-center">
+            <div class="inline-flex flex-wrap justify-center gap-4 bg-white p-2 shadow-sm border border-stone-200">
+                <button onclick="filterTeam('all')" class="px-6 py-2 text-xs font-bold uppercase tracking-widest bg-charcoal-900 text-white transition">All Members</button>
+                <button onclick="filterTeam('partner')" class="px-6 py-2 text-xs font-bold uppercase tracking-widest text-stone-500 hover:text-charcoal-900 transition">Partners</button>
+                <button onclick="filterTeam('associate')" class="px-6 py-2 text-xs font-bold uppercase tracking-widest text-stone-500 hover:text-charcoal-900 transition">Associates</button>
+                <button onclick="filterTeam('admin')" class="px-6 py-2 text-xs font-bold uppercase tracking-widest text-stone-500 hover:text-charcoal-900 transition">Administration</button>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-20 px-6 bg-white team-section" id="team-grid">
+        <div class="container mx-auto">
+            <h3 class="font-serif text-2xl text-charcoal-900 font-bold mb-10 text-center">The Partners</h3>
+            <div class="grid md:grid-cols-3 gap-8">
+                
+                <div class="member-card bg-stone-50 group border border-stone-100 hover:border-gold-600 transition duration-300 cursor-pointer" data-role="partner" onclick="openModal('nusrat')">
+                    <div class="relative overflow-hidden h-80">
+                        <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?q=80&w=1000" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition duration-500">
+                        <div class="absolute bottom-0 left-0 w-full bg-charcoal-900/90 py-3 social-links flex justify-center gap-4 text-white">
+                            <span class="text-xs font-bold uppercase tracking-widest">View Biography</span>
+                        </div>
+                    </div>
+                    <div class="p-6 text-center">
+                        <h4 class="font-serif text-xl font-bold text-charcoal-900">Advocate Nusrat Jahan</h4>
+                        <p class="text-xs text-gold-700 font-bold uppercase tracking-widest mt-1">Managing Partner</p>
+                        <div class="w-8 h-1 bg-stone-300 mx-auto my-4"></div>
+                        <p class="text-xs text-stone-500">Supreme Court of Bangladesh</p>
+                    </div>
+                </div>
+
+                <div class="member-card bg-stone-50 group border border-stone-100 hover:border-gold-600 transition duration-300 cursor-pointer" data-role="partner" onclick="openModal('ahmed')">
+                    <div class="relative overflow-hidden h-80">
+                        <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?q=80&w=1000" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition duration-500">
+                        <div class="absolute bottom-0 left-0 w-full bg-charcoal-900/90 py-3 social-links flex justify-center gap-4 text-white">
+                            <span class="text-xs font-bold uppercase tracking-widest">View Biography</span>
+                        </div>
+                    </div>
+                    <div class="p-6 text-center">
+                        <h4 class="font-serif text-xl font-bold text-charcoal-900">Barrister Ahmed Khan</h4>
+                        <p class="text-xs text-gold-700 font-bold uppercase tracking-widest mt-1">Partner (Corporate)</p>
+                        <div class="w-8 h-1 bg-stone-300 mx-auto my-4"></div>
+                        <p class="text-xs text-stone-500">Lincoln's Inn, UK</p>
+                    </div>
+                </div>
+
+                <div class="member-card bg-stone-50 group border border-stone-100 hover:border-gold-600 transition duration-300 cursor-pointer" data-role="partner" onclick="openModal('rahman')">
+                    <div class="relative overflow-hidden h-80">
+                        <img src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?q=80&w=1000" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition duration-500">
+                        <div class="absolute bottom-0 left-0 w-full bg-charcoal-900/90 py-3 social-links flex justify-center gap-4 text-white">
+                            <span class="text-xs font-bold uppercase tracking-widest">View Biography</span>
+                        </div>
+                    </div>
+                    <div class="p-6 text-center">
+                        <h4 class="font-serif text-xl font-bold text-charcoal-900">Advocate S. Rahman</h4>
+                        <p class="text-xs text-gold-700 font-bold uppercase tracking-widest mt-1">Partner (Litigation)</p>
+                        <div class="w-8 h-1 bg-stone-300 mx-auto my-4"></div>
+                        <p class="text-xs text-stone-500">Dhaka Bar Association</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <section class="py-20 px-6 bg-stone-100 team-section">
+        <div class="container mx-auto">
+            <h3 class="font-serif text-2xl text-charcoal-900 font-bold mb-10 text-center">Senior Associates</h3>
+            <div class="grid md:grid-cols-4 gap-6">
+                
+                <div class="bg-white p-6 shadow-sm hover:shadow-md transition cursor-pointer member-card" data-role="associate" onclick="openModal('karim')">
+                    <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=1000" class="w-24 h-24 rounded-full mx-auto object-cover mb-4 border-2 border-gold-600">
+                    <h4 class="text-center font-serif font-bold text-charcoal-900">Advocate Karim Ullah</h4>
+                    <p class="text-center text-[10px] uppercase font-bold text-stone-500 mt-1">Criminal Defense</p>
+                    <p class="text-center text-[10px] text-stone-400 mt-2">LL.M, Chittagong University</p>
+                </div>
+
+                <div class="bg-white p-6 shadow-sm hover:shadow-md transition cursor-pointer member-card" data-role="associate" onclick="openModal('laila')">
+                    <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?q=80&w=1000" class="w-24 h-24 rounded-full mx-auto object-cover mb-4 border-2 border-gold-600">
+                    <h4 class="text-center font-serif font-bold text-charcoal-900">Barrister Laila Begum</h4>
+                    <p class="text-center text-[10px] uppercase font-bold text-stone-500 mt-1">Banking Law</p>
+                    <p class="text-center text-[10px] text-stone-400 mt-2">Gray's Inn, UK</p>
+                </div>
+
+                <div class="bg-white p-6 shadow-sm hover:shadow-md transition cursor-pointer member-card" data-role="associate" onclick="openModal('tarek')">
+                    <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?q=80&w=1000" class="w-24 h-24 rounded-full mx-auto object-cover mb-4 border-2 border-gold-600">
+                    <h4 class="text-center font-serif font-bold text-charcoal-900">Advocate Tarek Zia</h4>
+                    <p class="text-center text-[10px] uppercase font-bold text-stone-500 mt-1">Land Law</p>
+                    <p class="text-center text-[10px] text-stone-400 mt-2">LL.B, Dhaka University</p>
+                </div>
+
+                 <div class="bg-white p-6 shadow-sm hover:shadow-md transition cursor-pointer member-card" data-role="associate" onclick="openModal('farah')">
+                    <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=1000" class="w-24 h-24 rounded-full mx-auto object-cover mb-4 border-2 border-gold-600">
+                    <h4 class="text-center font-serif font-bold text-charcoal-900">Advocate Farah Khan</h4>
+                    <p class="text-center text-[10px] uppercase font-bold text-stone-500 mt-1">Family Law</p>
+                    <p class="text-center text-[10px] text-stone-400 mt-2">LL.M, Jagannath University</p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <section class="py-16 px-6 bg-white team-section">
+        <div class="container mx-auto max-w-4xl">
+            <h3 class="font-serif text-2xl text-charcoal-900 font-bold mb-10 text-center">Administration & Clerks</h3>
+            <div class="grid md:grid-cols-2 gap-8">
+                <div class="flex items-center gap-6 p-4 border border-stone-100 member-card" data-role="admin">
+                    <img src="https://images.unsplash.com/photo-1566492031773-4fbc75279056?q=80&w=1000" class="w-16 h-16 rounded-full object-cover grayscale">
+                    <div>
+                        <h4 class="font-bold text-charcoal-900">Mr. Abdul Malek</h4>
+                        <p class="text-xs text-gold-700 font-bold uppercase">Senior Court Clerk</p>
+                        <p class="text-xs text-stone-500 mt-1">30 Years Experience in High Court Filing</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-6 p-4 border border-stone-100 member-card" data-role="admin">
+                    <img src="https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?q=80&w=1000" class="w-16 h-16 rounded-full object-cover grayscale">
+                    <div>
+                        <h4 class="font-bold text-charcoal-900">Ms. Rina Akter</h4>
+                        <p class="text-xs text-gold-700 font-bold uppercase">Office Manager</p>
+                        <p class="text-xs text-stone-500 mt-1">Scheduling & Client Relations</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-20 px-6 bg-charcoal-900 text-white text-center relative overflow-hidden">
+        <div class="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/wood-pattern.png')] opacity-20"></div>
+        <div class="relative z-10 max-w-2xl mx-auto">
+            <h2 class="font-serif text-3xl font-bold mb-4">Pupillage Programme 2026</h2>
+            <p class="text-stone-300 mb-8">We invite exceptional law graduates from recognized universities to apply for pupillage. Learn the art of advocacy from the masters.</p>
+            <a href="booking.html" class="inline-block border border-gold-600 text-gold-600 px-8 py-3 text-xs font-bold uppercase tracking-widest hover:bg-gold-600 hover:text-charcoal-900 transition">Apply via Email</a>
+        </div>
+    </section>
+
+    <section class="py-20 px-6 bg-stone-100">
+        <div class="container mx-auto">
+            <h3 class="font-serif text-2xl text-charcoal-900 font-bold mb-12 text-center">Institutional Pedigree</h3>
+            <div class="grid grid-cols-2 md:grid-cols-5 gap-8 text-center opacity-60">
+                <div>
+                    <i class="fas fa-university text-4xl mb-2 text-charcoal-900"></i>
+                    <p class="text-[10px] font-bold uppercase">Dhaka University</p>
+                </div>
+                <div>
+                    <i class="fas fa-landmark text-4xl mb-2 text-charcoal-900"></i>
+                    <p class="text-[10px] font-bold uppercase">Lincoln's Inn</p>
+                </div>
+                <div>
+                    <i class="fas fa-gavel text-4xl mb-2 text-charcoal-900"></i>
+                    <p class="text-[10px] font-bold uppercase">Gray's Inn</p>
+                </div>
+                <div>
+                    <i class="fas fa-book-open text-4xl mb-2 text-charcoal-900"></i>
+                    <p class="text-[10px] font-bold uppercase">Chittagong Univ.</p>
+                </div>
+                <div>
+                    <i class="fas fa-balance-scale text-4xl mb-2 text-charcoal-900"></i>
+                    <p class="text-[10px] font-bold uppercase">Bar Council</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-16 px-6 bg-white border-t border-stone-200">
+        <div class="container mx-auto text-center">
+            <p class="text-xs text-gold-700 font-bold uppercase tracking-widest mb-4">Our Alumni</p>
+            <p class="text-charcoal-800 font-serif italic max-w-2xl mx-auto">
+                "Former associates of Lexicon Chambers have gone on to become District Judges, Deputy Attorney Generals, and Corporate Legal Heads at multinationals."
+            </p>
+        </div>
+    </section>
+
+    <section class="py-20 px-6 bg-gold-100 text-center border-t-4 border-gold-600">
+        <h2 class="font-serif text-3xl font-bold text-charcoal-900 mb-4">Require Expert Counsel?</h2>
+        <p class="text-charcoal-900 mb-8">Schedule a private conference with a Partner.</p>
+        <a href="booking.html" class="inline-block bg-charcoal-900 text-white px-10 py-4 font-bold uppercase tracking-widest hover:bg-gold-600 transition shadow-xl">Book Consultation</a>
+    </section>
+
+    <footer class="bg-charcoal-900 text-stone-400 pt-16 pb-8 border-t border-charcoal-800">
+        <div class="container mx-auto px-6 grid md:grid-cols-4 gap-12 mb-12">
+            <div>
+                <div class="text-2xl font-serif font-bold text-white mb-4">LEXICON</div>
+                <p class="text-xs leading-relaxed mb-6">A premier law chamber in Bangladesh.</p>
+            </div>
+            <div>
+                <h4 class="text-white font-bold mb-6 uppercase tracking-widest text-xs">Practice Areas</h4>
+                <ul class="space-y-2 text-xs">
+                    <li><a href="services.html" class="hover:text-gold-600">Corporate Law</a></li>
+                    <li><a href="services.html" class="hover:text-gold-600">Criminal Defense</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="text-white font-bold mb-6 uppercase tracking-widest text-xs">Quick Links</h4>
+                <ul class="space-y-2 text-xs">
+                    <li><a href="about.html" class="hover:text-gold-600">About Us</a></li>
+                    <li><a href="team.html" class="hover:text-gold-600">Our Panel</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="text-white font-bold mb-6 uppercase tracking-widest text-xs">Contact</h4>
+                <ul class="space-y-4 text-xs">
+                    <li class="flex gap-3"><i class="fas fa-map-marker-alt text-gold-600"></i> Motijheel C/A, Dhaka</li>
+                    <li class="flex gap-3"><i class="fas fa-phone text-gold-600"></i> +880 2 955-0000</li>
+                </ul>
+            </div>
+        </div>
+        <div class="container mx-auto px-6 border-t border-charcoal-800 pt-8 text-[10px] uppercase tracking-widest text-center">
+            <p>© 2026 Lexicon Chambers. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <div id="bioModal" class="fixed inset-0 z-[60] hidden">
+        <div class="absolute inset-0 bg-charcoal-900/90 backdrop-blur-sm" onclick="closeModal()"></div>
+        <div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-full max-w-3xl bg-white shadow-2xl rounded-sm overflow-hidden fade-in-modal flex flex-col md:flex-row max-h-[90vh]">
+            <div class="md:w-1/3 bg-stone-100">
+                <img id="modalImg" src="" class="w-full h-64 md:h-full object-cover">
+            </div>
+            <div class="md:w-2/3 p-8 relative overflow-y-auto">
+                <button onclick="closeModal()" class="absolute top-4 right-4 text-2xl text-stone-400 hover:text-charcoal-900">&times;</button>
+                <span id="modalRole" class="text-gold-700 font-bold uppercase tracking-widest text-xs block mb-1"></span>
+                <h2 id="modalName" class="font-serif text-2xl font-bold text-charcoal-900 mb-6"></h2>
+                
+                <div class="space-y-4 text-sm text-charcoal-800">
+                    <div>
+                        <h4 class="font-bold uppercase text-xs">Education</h4>
+                        <p id="modalEdu" class="text-stone-600"></p>
+                    </div>
+                    <div>
+                        <h4 class="font-bold uppercase text-xs">Bar Admission</h4>
+                        <p id="modalBar" class="text-stone-600"></p>
+                    </div>
+                    <div>
+                        <h4 class="font-bold uppercase text-xs">Expertise</h4>
+                        <p id="modalBio" class="leading-relaxed"></p>
+                    </div>
+                </div>
+                
+                <a href="booking.html" class="inline-block mt-8 border border-charcoal-900 text-charcoal-900 px-6 py-2 text-xs font-bold uppercase tracking-widest hover:bg-charcoal-900 hover:text-white transition">Book Appointment</a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 1. Mobile Menu
+        document.getElementById('mobileBtn').addEventListener('click', () => {
+            document.getElementById('mobileMenu').classList.toggle('hidden');
+        });
+
+        // 2. Member Data
+        const members = {
+            'rafiq': {
+                name: 'Barrister Rafiqul Islam',
+                role: 'Head of Chambers',
+                img: 'https://images.unsplash.com/photo-1556157382-97dee2dcb7bf?q=80&w=1000',
+                edu: 'LL.B (Hons), London; Bar-at-Law (Lincoln\'s Inn)',
+                bar: 'Appellate Division, Supreme Court of Bangladesh',
+                bio: 'Specializes in Constitutional Law and Admiralty. He has over 35 years of experience and has served as VP of the SCBA.'
+            },
+            'nusrat': {
+                name: 'Advocate Nusrat Jahan',
+                role: 'Managing Partner',
+                img: 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?q=80&w=1000',
+                edu: 'LL.M (First Class), Dhaka University',
+                bar: 'High Court Division, Supreme Court',
+                bio: 'Expert in Family Law and Custody matters. She leads the firm\'s pro bono initiative for women\'s rights.'
+            },
+            'ahmed': {
+                name: 'Barrister Ahmed Khan',
+                role: 'Partner (Corporate)',
+                img: 'https://images.unsplash.com/photo-1560250097-0b93528c311a?q=80&w=1000',
+                edu: 'Bar-at-Law (Lincoln\'s Inn)',
+                bar: 'Supreme Court of Bangladesh',
+                bio: 'Focuses on Corporate M&A and Foreign Direct Investment (FDI). Advises multinational companies on BIDA compliance.'
+            },
+            'rahman': {
+                name: 'Advocate S. Rahman',
+                role: 'Partner (Litigation)',
+                img: 'https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?q=80&w=1000',
+                edu: 'LL.B, Dhaka University',
+                bar: 'Dhaka Bar Association',
+                bio: 'A veteran of the District Courts, specializing in civil litigation and complex land disputes.'
+            },
+            'karim': {
+                name: 'Advocate Karim Ullah',
+                role: 'Senior Associate',
+                img: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=1000',
+                edu: 'LL.M, Chittagong University',
+                bar: 'Chittagong Bar Association',
+                bio: 'Criminal defense specialist with a high success rate in bail hearings.'
+            },
+             'laila': {
+                name: 'Barrister Laila Begum',
+                role: 'Senior Associate',
+                img: 'https://images.unsplash.com/photo-1580489944761-15a19d654956?q=80&w=1000',
+                edu: 'Bar-at-Law (Gray\'s Inn)',
+                bar: 'Supreme Court of Bangladesh',
+                bio: 'Specializes in Banking Law and Artha Rin Adalat proceedings.'
+            },
+             'tarek': {
+                name: 'Advocate Tarek Zia',
+                role: 'Senior Associate',
+                img: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?q=80&w=1000',
+                edu: 'LL.B, Dhaka University',
+                bar: 'Dhaka Bar Association',
+                bio: 'Focuses on land registration, mutation, and property vetting.'
+            },
+             'farah': {
+                name: 'Advocate Farah Khan',
+                role: 'Senior Associate',
+                img: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=1000',
+                edu: 'LL.M, Jagannath University',
+                bar: 'Dhaka Bar Association',
+                bio: 'Handles sensitive family matters including divorce and guardianship.'
+            }
+        };
+
+        // 3. Modal Logic
+        const modal = document.getElementById('bioModal');
+        function openModal(id) {
+            const data = members[id];
+            if(!data) return;
+            document.getElementById('modalImg').src = data.img;
+            document.getElementById('modalName').innerText = data.name;
+            document.getElementById('modalRole').innerText = data.role;
+            document.getElementById('modalEdu').innerText = data.edu;
+            document.getElementById('modalBar').innerText = data.bar;
+            document.getElementById('modalBio').innerText = data.bio;
+            modal.classList.remove('hidden');
+            document.body.classList.add('modal-open');
+        }
+        function closeModal() {
+            modal.classList.add('hidden');
+            document.body.classList.remove('modal-open');
+        }
+
+        // 4. Filtering Logic
+        function filterTeam(role) {
+            const cards = document.querySelectorAll('.member-card');
+            cards.forEach(card => {
+                if(role === 'all' || card.getAttribute('data-role') === role) {
+                    card.style.display = 'block';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+    </script>
+</body>
+</html>

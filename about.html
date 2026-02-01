@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Chamber | Lexicon Heritage</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@300;400;700;900&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        charcoal: { 900: '#1c1c1c', 800: '#2d2d2d' },
+                        gold: { 600: '#D4AF37', 700: '#AA8C2C', 100: '#F9F1D8' },
+                        stone: { 50: '#fafaf9', 100: '#f5f5f4', 200: '#e7e5e4' }
+                    },
+                    fontFamily: {
+                        serif: ['Merriweather', 'serif'],
+                        sans: ['Lato', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .timeline-line {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 2px;
+            height: 100%;
+            background-color: #d6d3d1;
+            z-index: 0;
+        }
+        .timeline-item.visible { opacity: 1; transform: translateY(0); }
+        .timeline-item { opacity: 0; transform: translateY(20px); transition: all 0.6s ease-out; }
+        .tab-btn.active { border-bottom: 2px solid #D4AF37; color: #1c1c1c; }
+    </style>
+</head>
+<body class="font-sans text-charcoal-800 bg-stone-50 antialiased selection:bg-gold-600 selection:text-white">
+
+    <div class="bg-charcoal-900 text-stone-200 py-3 border-b border-charcoal-800">
+        <div class="container mx-auto px-6 flex flex-col md:flex-row justify-between items-center text-xs tracking-widest uppercase">
+            <div class="flex gap-6 mb-2 md:mb-0">
+                <span><i class="fas fa-gavel text-gold-600 mr-2"></i>Est. 1995</span>
+                <span><i class="fas fa-map-marker-alt text-gold-600 mr-2"></i>Motijheel, Dhaka</span>
+            </div>
+            <div class="flex gap-6">
+                <a href="#" class="hover:text-gold-600 transition">Emergency Bail: +880 1711-000000</a>
+                <span class="text-charcoal-800">|</span>
+                <a href="#" class="hover:text-gold-600 transition">Client Portal</a>
+            </div>
+        </div>
+    </div>
+
+    <nav id="navbar" class="bg-white sticky top-0 z-50 shadow-lg border-t-4 border-gold-600 transition-all duration-300">
+        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <div class="flex items-center gap-3 group cursor-pointer" onclick="window.location.href='index.html'">
+                <div class="w-12 h-12 bg-charcoal-900 text-gold-600 flex items-center justify-center text-2xl font-serif font-bold rounded-sm border border-gold-600 group-hover:bg-gold-600 group-hover:text-white transition">L</div>
+                <div>
+                    <h1 class="font-serif text-2xl text-charcoal-900 font-black leading-none tracking-tight">LEXICON</h1>
+                    <p class="text-[10px] text-gold-700 tracking-[0.3em] uppercase font-bold">Chambers & Partners</p>
+                </div>
+            </div>
+            <ul class="hidden md:flex gap-8 text-xs font-bold text-charcoal-900 uppercase tracking-widest items-center">
+                <li><a href="index.html" class="hover:text-gold-600 transition">Home</a></li>
+                <li><a href="about.html" class="text-gold-600 border-b-2 border-gold-600 pb-1">The Chamber</a></li>
+                <li><a href="services.html" class="hover:text-gold-600 transition">Practice</a></li>
+                <li><a href="team.html" class="hover:text-gold-600 transition">Panel</a></li>
+                <li><a href="cases.html" class="hover:text-gold-600 transition">Judgments</a></li>
+                <li><a href="booking.html" class="px-6 py-3 bg-charcoal-900 text-white hover:bg-gold-600 transition">Book Consultation</a></li>
+            </ul>
+            <button id="mobileBtn" class="md:hidden text-2xl text-charcoal-900"><i class="fas fa-bars"></i></button>
+        </div>
+        <div id="mobileMenu" class="hidden bg-charcoal-900 text-white p-6 md:hidden border-t border-gold-600">
+            <ul class="space-y-4 text-center uppercase text-sm tracking-widest">
+                <li><a href="index.html" class="block">Home</a></li>
+                <li><a href="about.html" class="block text-gold-600">The Chamber</a></li>
+                <li><a href="booking.html" class="block bg-gold-600 text-charcoal-900 py-2 font-bold mt-4">Book Now</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <header class="bg-charcoal-900 text-white py-24 text-center px-6 relative overflow-hidden">
+        <div class="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')] opacity-10"></div>
+        <div class="relative z-10 max-w-4xl mx-auto animate-fade-in-up">
+            <div class="mb-4">
+                <i class="fas fa-university text-5xl text-gold-600"></i>
+            </div>
+            <p class="text-gold-600 font-bold tracking-[0.3em] uppercase mb-4 text-xs">Since 1995</p>
+            <h1 class="font-serif text-4xl md:text-5xl font-black mb-6 leading-tight">A Legacy of <br>Constitutional Excellence</h1>
+            <p class="text-stone-300 text-lg leading-relaxed font-light">From the halls of the Supreme Court to the boardrooms of Motijheel, our history is woven into the legal fabric of Bangladesh.</p>
+        </div>
+    </header>
+
+    <section class="py-20 px-6 bg-white border-b border-stone-200">
+        <div class="container mx-auto grid md:grid-cols-2 gap-16 items-center">
+            <div>
+                <img src="https://images.unsplash.com/photo-1589578527966-fd7105698a77?q=80&w=1000" class="shadow-2xl border-8 border-stone-100 w-full filter sepia-[.3]">
+                <div class="mt-4 text-center">
+                    <p class="text-xs text-charcoal-900 italic font-serif">The Old High Court Building, Dhaka</p>
+                </div>
+            </div>
+            <div>
+                <h2 class="font-serif text-3xl text-charcoal-900 font-bold mb-6">Origins in Motijheel</h2>
+                <p class="text-charcoal-800 leading-relaxed mb-6 font-light text-justify">
+                    Founded by the late Barrister A.K. Rahman in a small office in Purana Paltan, Lexicon Chambers began with a singular focus on Civil Litigation. In the turbulent economic times of the late 90s, the firm became the trusted advisor to the emerging banking sector in Motijheel.
+                </p>
+                <p class="text-charcoal-800 leading-relaxed mb-8 font-light text-justify">
+                    Over three decades, we have expanded from a boutique litigation firm to a full-service powerhouse. Yet, we remain true to our roots: <strong>Preparation, Precision, and Persistence.</strong> We do not just interpret the law; we help shape it through landmark judgments in the Appellate Division.
+                </p>
+                <div class="border-l-4 border-gold-600 pl-6 py-2">
+                    <p class="font-serif italic text-charcoal-900 text-lg">"The law is reason, free from passion."</p>
+                    <p class="text-xs uppercase tracking-widest mt-2 text-gold-700">— Aristotle</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-20 px-6 bg-stone-100">
+        <div class="container mx-auto flex flex-col md:flex-row gap-12 items-center">
+            <div class="md:w-2/3 order-2 md:order-1">
+                <h2 class="font-serif text-3xl text-charcoal-900 font-bold mb-4">Barrister Rafiqul Islam <span class="text-gold-600 text-lg font-normal block mt-1">Head of Chambers & Senior Advocate</span></h2>
+                <p class="text-charcoal-800 mb-6 leading-relaxed">
+                    With over 35 years of practice at the Bar, Barrister Rafiqul Islam is a doyen of the legal community. Called to the Bar from Lincoln's Inn, London, he returned to Bangladesh to dedicate his life to the rule of law. He has served as the Vice President of the Supreme Court Bar Association (SCBA) twice.
+                </p>
+                <ul class="space-y-3 text-sm text-charcoal-800 mb-8">
+                    <li><i class="fas fa-check text-gold-600 mr-2"></i> Enrolled in the Appellate Division, 2005</li>
+                    <li><i class="fas fa-check text-gold-600 mr-2"></i> Member, Bangladesh Bar Council</li>
+                    <li><i class="fas fa-check text-gold-600 mr-2"></i> Legal Advisor to 15+ Public Limited Companies</li>
+                </ul>
+            </div>
+            <div class="md:w-1/3 order-1 md:order-2">
+                <div class="relative">
+                    <div class="absolute inset-0 bg-gold-600 transform translate-x-4 translate-y-4 -z-10"></div>
+                    <img src="https://images.unsplash.com/photo-1556157382-97dee2dcb7bf?q=80&w=1000" class="shadow-lg w-full grayscale">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 px-6 bg-white section-divider">
+        <div class="container mx-auto max-w-4xl text-center">
+            <div class="flex justify-center gap-8 border-b border-stone-200 mb-10">
+                <button onclick="switchTab('mission')" id="btn-mission" class="tab-btn active pb-4 text-sm uppercase tracking-widest font-bold text-charcoal-900 transition-all">Our Mission</button>
+                <button onclick="switchTab('vision')" id="btn-vision" class="tab-btn pb-4 text-sm uppercase tracking-widest font-bold text-stone-400 hover:text-charcoal-900 transition-all">Our Vision</button>
+                <button onclick="switchTab('philosophy')" id="btn-philosophy" class="tab-btn pb-4 text-sm uppercase tracking-widest font-bold text-stone-400 hover:text-charcoal-900 transition-all">Philosophy</button>
+            </div>
+
+            <div id="content-mission" class="tab-content fade-in">
+                <i class="fas fa-bullseye text-5xl text-gold-600 mb-6"></i>
+                <h3 class="font-serif text-2xl text-charcoal-900 font-bold mb-4">Unwavering Defense</h3>
+                <p class="text-charcoal-800 leading-relaxed text-lg font-light">To provide the highest caliber of legal defense to our clients, ensuring that their rights are protected against arbitrary action and that they receive fair representation in the courts of Bangladesh.</p>
+            </div>
+
+            <div id="content-vision" class="tab-content hidden fade-in">
+                <i class="fas fa-globe-asia text-5xl text-gold-600 mb-6"></i>
+                <h3 class="font-serif text-2xl text-charcoal-900 font-bold mb-4">Global Standards, Local Context</h3>
+                <p class="text-charcoal-800 leading-relaxed text-lg font-light">To set the benchmark for corporate governance and legal ethics in Dhaka, bridging the gap between international legal standards and the practical realities of the Bangladeshi judicial system.</p>
+            </div>
+
+            <div id="content-philosophy" class="tab-content hidden fade-in">
+                <i class="fas fa-balance-scale text-5xl text-gold-600 mb-6"></i>
+                <h3 class="font-serif text-2xl text-charcoal-900 font-bold mb-4">Client First, Always</h3>
+                <p class="text-charcoal-800 leading-relaxed text-lg font-light">We believe that a lawyer's duty is not just to win cases, but to solve problems. We prioritize mediation and settlement where it serves the client's best interest, saving them time and financial resources.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-20 px-6 bg-charcoal-900 text-white">
+        <div class="container mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="font-serif text-3xl text-white font-bold mb-4">The Lexicon Standard</h2>
+                <div class="w-24 h-1 bg-gold-600 mx-auto"></div>
+            </div>
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="p-8 border border-charcoal-800 bg-charcoal-800/50">
+                    <i class="fas fa-shield-alt text-3xl text-gold-600 mb-4"></i>
+                    <h4 class="font-serif text-xl font-bold mb-2">Integrity</h4>
+                    <p class="text-stone-400 text-sm">Honesty in billing and counsel. We never over-promise on outcomes.</p>
+                </div>
+                <div class="p-8 border border-charcoal-800 bg-charcoal-800/50">
+                    <i class="fas fa-brain text-3xl text-gold-600 mb-4"></i>
+                    <h4 class="font-serif text-xl font-bold mb-2">Intellect</h4>
+                    <p class="text-stone-400 text-sm">Innovative legal strategies derived from deep research into precedents.</p>
+                </div>
+                <div class="p-8 border border-charcoal-800 bg-charcoal-800/50">
+                    <i class="fas fa-fist-raised text-3xl text-gold-600 mb-4"></i>
+                    <h4 class="font-serif text-xl font-bold mb-2">Tenacity</h4>
+                    <p class="text-stone-400 text-sm">We fight for our clients until the final gavel strikes in the Appellate Division.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 px-6 bg-stone-50 overflow-hidden">
+        <div class="container mx-auto max-w-4xl">
+            <div class="text-center mb-16">
+                <h2 class="font-serif text-3xl text-charcoal-900 font-bold mb-4">Chronicles of Success</h2>
+            </div>
+            <div class="relative py-10">
+                <div class="timeline-line hidden md:block"></div>
+                
+                <div class="grid md:grid-cols-2 gap-8 mb-12 items-center timeline-item">
+                    <div class="text-right md:pr-12">
+                        <h3 class="font-serif text-3xl text-gold-600 font-bold">1995</h3>
+                        <h4 class="font-bold text-charcoal-900 uppercase text-xs mb-2">Inception</h4>
+                        <p class="text-stone-600 text-sm">Established in Purana Paltan as a boutique civil law chamber.</p>
+                    </div>
+                    <div class="hidden md:flex justify-center relative z-10">
+                        <div class="w-4 h-4 bg-charcoal-900 rounded-full border-4 border-white shadow-md"></div>
+                    </div>
+                    <div class="md:pl-12"></div>
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-8 mb-12 items-center timeline-item">
+                    <div class="md:text-right md:pr-12"></div>
+                    <div class="hidden md:flex justify-center relative z-10">
+                        <div class="w-4 h-4 bg-gold-600 rounded-full border-4 border-white shadow-md"></div>
+                    </div>
+                    <div class="md:pl-12">
+                        <h3 class="font-serif text-3xl text-gold-600 font-bold">2008</h3>
+                        <h4 class="font-bold text-charcoal-900 uppercase text-xs mb-2">High Court Expansion</h4>
+                        <p class="text-stone-600 text-sm">Enrolled 5 partners in the High Court Division, expanding to Writ jurisdiction.</p>
+                    </div>
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-8 items-center timeline-item">
+                    <div class="text-right md:pr-12">
+                        <h3 class="font-serif text-3xl text-gold-600 font-bold">2024</h3>
+                        <h4 class="font-bold text-charcoal-900 uppercase text-xs mb-2">Top Tier Recognition</h4>
+                        <p class="text-stone-600 text-sm">Recognized as a "Top Tier" Corporate Firm by Asia Law Profiles.</p>
+                    </div>
+                    <div class="hidden md:flex justify-center relative z-10">
+                        <div class="w-4 h-4 bg-charcoal-900 rounded-full border-4 border-white shadow-md"></div>
+                    </div>
+                    <div class="md:pl-12"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-20 px-6 bg-white section-divider">
+        <div class="container mx-auto flex flex-col md:flex-row gap-12 items-center">
+            <div class="md:w-1/2">
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3652.236689620025!2d90.4150531149811!3d23.738936484594957!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3755b85c33a901b5%3A0x6a1327170845920c!2sMotijheel%2C%20Dhaka!5e0!3m2!1sen!2sbd!4v1626245678900!5m2!1sen!2sbd" width="100%" height="300" style="border:0; filter: grayscale(100%);" allowfullscreen="" loading="lazy"></iframe>
+            </div>
+            <div class="md:w-1/2">
+                <h2 class="font-serif text-3xl text-charcoal-900 font-bold mb-6">The Heart of Commerce</h2>
+                <p class="text-charcoal-800 mb-4 font-light">
+                    Our headquarters in Motijheel places us at the epicenter of Bangladesh's financial district. Being minutes away from the Bangladesh Bank, the Dhaka Stock Exchange, and the High Court Division allows our team to react swiftly to emergencies.
+                </p>
+                <div class="flex gap-4 text-xs font-bold uppercase tracking-widest text-gold-700">
+                    <span><i class="fas fa-location-arrow mr-1"></i> Strategic Location</span>
+                    <span><i class="fas fa-clock mr-1"></i> Rapid Access</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-20 px-6 bg-stone-50">
+        <div class="container mx-auto text-center mb-12">
+            <h2 class="font-serif text-3xl text-charcoal-900 font-bold">Inside The Chambers</h2>
+        </div>
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-4 container mx-auto h-96">
+            <div class="col-span-2 row-span-2 overflow-hidden relative group">
+                <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?q=80&w=1000" class="w-full h-full object-cover group-hover:scale-110 transition duration-700">
+                <div class="absolute bottom-0 left-0 bg-charcoal-900 text-white text-xs px-4 py-2 uppercase tracking-widest">Conference Hall</div>
+            </div>
+            <div class="overflow-hidden relative group">
+                <img src="https://images.unsplash.com/photo-1505664194779-8beaceb93744?q=80&w=1000" class="w-full h-full object-cover group-hover:scale-110 transition duration-700">
+            </div>
+            <div class="overflow-hidden relative group">
+                <img src="https://images.unsplash.com/photo-1589829085413-56de8ae18c73?q=80&w=1000" class="w-full h-full object-cover group-hover:scale-110 transition duration-700">
+            </div>
+            <div class="col-span-2 overflow-hidden relative group">
+                <img src="https://images.unsplash.com/photo-1606857521015-7f9fcf423740?q=80&w=1000" class="w-full h-full object-cover group-hover:scale-110 transition duration-700">
+                <div class="absolute bottom-0 left-0 bg-charcoal-900 text-white text-xs px-4 py-2 uppercase tracking-widest">Legal Library</div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-16 px-6 bg-white section-divider">
+        <div class="container mx-auto text-center">
+            <h3 class="font-serif text-xl mb-10 text-charcoal-800 opacity-60">Proud Members Of</h3>
+            <div class="flex flex-wrap justify-center gap-12 md:gap-24 opacity-50 grayscale hover:grayscale-0 transition-all duration-500">
+                <div class="text-center group">
+                    <i class="fas fa-university text-4xl mb-2 group-hover:text-gold-600 transition"></i>
+                    <p class="text-[10px] font-bold mt-2 uppercase">Bangladesh Bar Council</p>
+                </div>
+                <div class="text-center group">
+                    <i class="fas fa-gavel text-4xl mb-2 group-hover:text-gold-600 transition"></i>
+                    <p class="text-[10px] font-bold mt-2 uppercase">Supreme Court Bar</p>
+                </div>
+                <div class="text-center group">
+                    <i class="fas fa-briefcase text-4xl mb-2 group-hover:text-gold-600 transition"></i>
+                    <p class="text-[10px] font-bold mt-2 uppercase">Dhaka Taxes Bar</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-20 px-6 bg-stone-100">
+        <div class="container mx-auto flex flex-col md:flex-row gap-12 items-center">
+            <div class="md:w-2/3">
+                <span class="text-gold-700 font-bold uppercase tracking-widest text-xs mb-2 block">Giving Back</span>
+                <h2 class="font-serif text-3xl text-charcoal-900 font-bold mb-6">Pro Bono Initiative</h2>
+                <p class="text-charcoal-800 leading-relaxed mb-6">
+                    We believe justice should not be a privilege of the wealthy. Lexicon Chambers dedicates 150 hours annually to pro bono cases, focusing on the rights of garment workers and unlawful land eviction of minority communities.
+                </p>
+                <a href="booking.html" class="text-charcoal-900 font-bold border-b border-charcoal-900 pb-1 hover:text-gold-600 hover:border-gold-600 transition">Apply for Legal Aid</a>
+            </div>
+            <div class="md:w-1/3 text-center border-l-4 border-gold-600 pl-6">
+                <p class="font-serif text-2xl italic text-charcoal-900 mb-2">"Injustice anywhere is a threat to justice everywhere."</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-20 px-6 bg-charcoal-900 text-center text-white">
+        <h2 class="font-serif text-3xl font-bold mb-6">Partner with History</h2>
+        <p class="mb-8 max-w-xl mx-auto text-stone-300">Entrust your legal matters to a firm with a proven lineage of success.</p>
+        <a href="booking.html" class="inline-block bg-gold-600 text-charcoal-900 px-10 py-4 font-bold uppercase tracking-widest hover:bg-white transition shadow-xl">Contact Chambers</a>
+    </section>
+
+    <footer class="bg-charcoal-900 text-stone-400 pt-16 pb-8 border-t border-charcoal-800">
+        <div class="container mx-auto px-6 grid md:grid-cols-4 gap-12 mb-12">
+            <div>
+                <div class="text-2xl font-serif font-bold text-white mb-4">LEXICON</div>
+                <p class="text-xs leading-relaxed mb-6">A premier law chamber in Bangladesh.</p>
+            </div>
+            <div>
+                <h4 class="text-white font-bold mb-6 uppercase tracking-widest text-xs">Practice Areas</h4>
+                <ul class="space-y-2 text-xs">
+                    <li><a href="services.html" class="hover:text-gold-600">Corporate Law</a></li>
+                    <li><a href="services.html" class="hover:text-gold-600">Criminal Defense</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="text-white font-bold mb-6 uppercase tracking-widest text-xs">Quick Links</h4>
+                <ul class="space-y-2 text-xs">
+                    <li><a href="about.html" class="hover:text-gold-600">About Us</a></li>
+                    <li><a href="team.html" class="hover:text-gold-600">Our Panel</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="text-white font-bold mb-6 uppercase tracking-widest text-xs">Contact</h4>
+                <ul class="space-y-4 text-xs">
+                    <li class="flex gap-3"><i class="fas fa-map-marker-alt text-gold-600"></i> Motijheel C/A, Dhaka</li>
+                    <li class="flex gap-3"><i class="fas fa-phone text-gold-600"></i> +880 2 955-0000</li>
+                </ul>
+            </div>
+        </div>
+        <div class="container mx-auto px-6 border-t border-charcoal-800 pt-8 text-[10px] uppercase tracking-widest text-center">
+            <p>&copy; 2026 Lexicon Chambers. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // 1. Mobile Menu
+        const mobileBtn = document.getElementById('mobileBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        mobileBtn.addEventListener('click', () => { mobileMenu.classList.toggle('hidden'); });
+
+        // 2. Tab Switcher
+        function switchTab(tabId) {
+            // Reset Buttons
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('active', 'text-charcoal-900');
+                btn.classList.add('text-stone-400');
+            });
+            // Reset Content
+            document.querySelectorAll('.tab-content').forEach(content => {
+                content.classList.add('hidden');
+            });
+            
+            // Activate Clicked
+            document.getElementById(`btn-${tabId}`).classList.add('active', 'text-charcoal-900');
+            document.getElementById(`btn-${tabId}`).classList.remove('text-stone-400');
+            document.getElementById(`content-${tabId}`).classList.remove('hidden');
+        }
+
+        // 3. Timeline Animation
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.2 });
+
+        document.querySelectorAll('.timeline-item').forEach(el => observer.observe(el));
+    </script>
+</body>
+</html>

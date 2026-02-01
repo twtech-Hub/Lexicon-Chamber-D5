@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Practice Areas | Lexicon Chambers</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@300;400;700;900&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        charcoal: { 900: '#1c1c1c', 800: '#2d2d2d' },
+                        gold: { 600: '#D4AF37', 700: '#AA8C2C', 100: '#F9F1D8' },
+                        stone: { 50: '#fafaf9', 100: '#f5f5f4', 200: '#e7e5e4' }
+                    },
+                    fontFamily: {
+                        serif: ['Merriweather', 'serif'],
+                        sans: ['Lato', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .service-card { transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1); }
+        .service-card:hover { transform: translateY(-5px); border-color: #D4AF37; }
+        .filter-btn.active { background-color: #1c1c1c; color: white; border-color: #1c1c1c; }
+        .fade-in { animation: fadeIn 0.5s ease-out forwards; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+    </style>
+</head>
+<body class="font-sans text-charcoal-800 bg-stone-50 antialiased selection:bg-gold-600 selection:text-white">
+
+    <div class="bg-charcoal-900 text-stone-200 py-3 border-b border-charcoal-800">
+        <div class="container mx-auto px-6 flex flex-col md:flex-row justify-between items-center text-xs tracking-widest uppercase">
+            <div class="flex gap-6 mb-2 md:mb-0">
+                <span><i class="fas fa-gavel text-gold-600 mr-2"></i>Est. 1995</span>
+                <span><i class="fas fa-map-marker-alt text-gold-600 mr-2"></i>Motijheel, Dhaka</span>
+            </div>
+            <div class="flex gap-6">
+                <a href="#" class="hover:text-gold-600 transition">Emergency Bail: +880 1711-000000</a>
+                <span class="text-charcoal-800">|</span>
+                <a href="#" class="hover:text-gold-600 transition">Client Portal</a>
+            </div>
+        </div>
+    </div>
+
+    <nav id="navbar" class="bg-white sticky top-0 z-50 shadow-lg border-t-4 border-gold-600 transition-all duration-300">
+        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <div class="flex items-center gap-3 group cursor-pointer" onclick="window.location.href='index.html'">
+                <div class="w-12 h-12 bg-charcoal-900 text-gold-600 flex items-center justify-center text-2xl font-serif font-bold rounded-sm border border-gold-600 group-hover:bg-gold-600 group-hover:text-white transition">L</div>
+                <div>
+                    <h1 class="font-serif text-2xl text-charcoal-900 font-black leading-none tracking-tight">LEXICON</h1>
+                    <p class="text-[10px] text-gold-700 tracking-[0.3em] uppercase font-bold">Chambers & Partners</p>
+                </div>
+            </div>
+            <ul class="hidden md:flex gap-8 text-xs font-bold text-charcoal-900 uppercase tracking-widest items-center">
+                <li><a href="index.html" class="hover:text-gold-600 transition">Home</a></li>
+                <li><a href="about.html" class="hover:text-gold-600 transition">The Chamber</a></li>
+                <li><a href="services.html" class="text-gold-600 border-b-2 border-gold-600 pb-1">Practice</a></li>
+                <li><a href="team.html" class="hover:text-gold-600 transition">Panel</a></li>
+                <li><a href="cases.html" class="hover:text-gold-600 transition">Judgments</a></li>
+                <li><a href="booking.html" class="px-6 py-3 bg-charcoal-900 text-white hover:bg-gold-600 transition">Book Consultation</a></li>
+            </ul>
+            <button id="mobileBtn" class="md:hidden text-2xl text-charcoal-900"><i class="fas fa-bars"></i></button>
+        </div>
+        <div id="mobileMenu" class="hidden bg-charcoal-900 text-white p-6 md:hidden border-t border-gold-600">
+            <ul class="space-y-4 text-center uppercase text-sm tracking-widest">
+                <li><a href="index.html" class="block">Home</a></li>
+                <li><a href="services.html" class="block text-gold-600">Practice Areas</a></li>
+                <li><a href="booking.html" class="block bg-gold-600 text-charcoal-900 py-2 font-bold mt-4">Book Now</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <header class="bg-charcoal-900 py-24 text-center text-white px-6 relative">
+        <div class="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/wood-pattern.png')] opacity-10"></div>
+        <div class="relative z-10 max-w-4xl mx-auto animate-fade-in-up">
+            <h1 class="font-serif text-4xl md:text-5xl font-black mb-4">Areas of Practice</h1>
+            <div class="w-24 h-1 bg-gold-600 mx-auto mb-6"></div>
+            <p class="text-stone-300 text-lg font-light">Comprehensive legal counsel spanning 12 specialized disciplines under Bangladeshi Law.</p>
+        </div>
+    </header>
+
+    <section class="bg-white border-b border-stone-200 sticky top-[80px] z-40 shadow-sm">
+        <div class="container mx-auto px-6 py-4 overflow-x-auto">
+            <div class="flex md:justify-center gap-4 min-w-max">
+                <button onclick="filterServices('all')" class="filter-btn active border border-stone-300 px-6 py-2 text-xs font-bold uppercase tracking-widest hover:bg-charcoal-900 hover:text-white transition">All Services</button>
+                <button onclick="filterServices('corporate')" class="filter-btn border border-stone-300 px-6 py-2 text-xs font-bold uppercase tracking-widest hover:bg-charcoal-900 hover:text-white transition">Corporate</button>
+                <button onclick="filterServices('civil')" class="filter-btn border border-stone-300 px-6 py-2 text-xs font-bold uppercase tracking-widest hover:bg-charcoal-900 hover:text-white transition">Civil & Land</button>
+                <button onclick="filterServices('criminal')" class="filter-btn border border-stone-300 px-6 py-2 text-xs font-bold uppercase tracking-widest hover:bg-charcoal-900 hover:text-white transition">Criminal</button>
+                <button onclick="filterServices('special')" class="filter-btn border border-stone-300 px-6 py-2 text-xs font-bold uppercase tracking-widest hover:bg-charcoal-900 hover:text-white transition">Specialized</button>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-20 px-6 bg-stone-50 min-h-screen">
+        <div class="container mx-auto grid md:grid-cols-2 lg:grid-cols-3 gap-8" id="serviceGrid">
+
+            <div class="service-card bg-white p-10 border-t-4 border-charcoal-900 shadow-sm group" data-category="corporate">
+                <i class="fas fa-building text-3xl text-gold-600 mb-6 group-hover:scale-110 transition"></i>
+                <h3 class="font-serif text-xl font-bold text-charcoal-900 mb-3">Company Incorporation</h3>
+                <p class="text-stone-600 text-sm mb-6 leading-relaxed">End-to-end support for setting up Private Limited Companies via RJSC. We handle Name Clearance, MoA/AoA drafting, and TIN/BIN registration.</p>
+                <ul class="text-xs text-charcoal-800 space-y-2 font-bold uppercase tracking-wide">
+                    <li><i class="fas fa-check text-gold-600 mr-2"></i> Trade License Support</li>
+                    <li><i class="fas fa-check text-gold-600 mr-2"></i> Annual Return Filing</li>
+                </ul>
+            </div>
+
+            <div class="service-card bg-white p-10 border-t-4 border-charcoal-900 shadow-sm group" data-category="corporate">
+                <i class="fas fa-coins text-3xl text-gold-600 mb-6 group-hover:scale-110 transition"></i>
+                <h3 class="font-serif text-xl font-bold text-charcoal-900 mb-3">Banking & Finance</h3>
+                <p class="text-stone-600 text-sm mb-6 leading-relaxed">Expertise in the Artha Rin Adalat Ain, 2003. We represent banks in loan recovery suits and defend corporate borrowers in mortgage disputes.</p>
+                <ul class="text-xs text-charcoal-800 space-y-2 font-bold uppercase tracking-wide">
+                    <li><i class="fas fa-check text-gold-600 mr-2"></i> Loan Syndication</li>
+                    <li><i class="fas fa-check text-gold-600 mr-2"></i> Cheque Dishonor (NI Act)</li>
+                </ul>
+            </div>
+
+            <div class="service-card bg-white p-10 border-t-4 border-charcoal-900 shadow-sm group" data-category="civil">
+                <i class="fas fa-map text-3xl text-gold-600 mb-6 group-hover:scale-110 transition"></i>
+                <h3 class="font-serif text-xl font-bold text-charcoal-900 mb-3">Land & Property</h3>
+                <p class="text-stone-600 text-sm mb-6 leading-relaxed">Verification of CS, SA, and RS Khatians. We handle partition suits, eviction notices, and mutation (Namjari) appeals in the AC Land office.</p>
+                <ul class="text-xs text-charcoal-800 space-y-2 font-bold uppercase tracking-wide">
+                    <li><i class="fas fa-check text-gold-600 mr-2"></i> Title Vetting</li>
+                    <li><i class="fas fa-check text-gold-600 mr-2"></i> Power of Attorney</li>
+                </ul>
+            </div>
+
+            <div class="service-card bg-white p-10 border-t-4 border-charcoal-900 shadow-sm group" data-category="criminal">
+                <i class="fas fa-gavel text-3xl text-gold-600 mb-6 group-hover:scale-110 transition"></i>
+                <h3 class="font-serif text-xl font-bold text-charcoal-900 mb-3">Criminal Defense</h3>
+                <p class="text-stone-600 text-sm mb-6 leading-relaxed">Aggressive representation in Sessions Courts for bail hearings. We specialize in White Collar Crime and Anti-Corruption Commission (ACC) cases.</p>
+                <ul class="text-xs text-charcoal-800 space-y-2 font-bold uppercase tracking-wide">
+                    <li><i class="fas fa-check text-gold-600 mr-2"></i> Anticipatory Bail</li>
+                    <li><i class="fas fa-check text-gold-600 mr-2"></i> Quashment (561A)</li>
+                </ul>
+            </div>
+
+            <div class="service-card bg-white p-10 border-t-4 border-charcoal-900 shadow-sm group" data-category="civil">
+                <i class="fas fa-scroll text-3xl text-gold-600 mb-6 group-hover:scale-110 transition"></i>
+                <h3 class="font-serif text-xl font-bold text-charcoal-900 mb-3">Writ Jurisdiction</h3>
+                <p class="text-stone-600 text-sm mb-6 leading-relaxed">Challenging illegal government actions under Article 102. We file writs for Mandamus, Certiorari, and Habeas Corpus in the High Court.</p>
+                <ul class="text-xs text-charcoal-800 space-y-2 font-bold uppercase tracking-wide">
+                    <li><i class="fas fa-check text-gold-600 mr-2"></i> Public Interest Litigation</li>
+                    <li><i class="fas fa-check text-gold-600 mr-2"></i> VAT & Tax Appeals</li>
+                </ul>
+            </div>
+
+            <div class="service-card bg-white p-10 border-t-4 border-charcoal-900 shadow-sm group" data-category="special">
+                <i class="fas fa-ship text-3xl text-gold-600 mb-6 group-hover:scale-110 transition"></i>
+                <h3 class="font-serif text-xl font-bold text-charcoal-900 mb-3">Admiralty & Maritime</h3>
+                <p class="text-stone-600 text-sm mb-6 leading-relaxed">Representing shipowners and P&I clubs in the Admiralty Court. We handle ship arrests, cargo claims, and marine insurance disputes.</p>
+                <ul class="text-xs text-charcoal-800 space-y-2 font-bold uppercase tracking-wide">
+                    <li><i class="fas fa-check text-gold-600 mr-2"></i> Chittagong Port Issues</li>
+                    <li><i class="fas fa-check text-gold-600 mr-2"></i> Bill of Lading Disputes</li>
+                </ul>
+            </div>
+
+            <div class="service-card bg-white p-10 border-t-4 border-charcoal-900 shadow-sm group" data-category="civil">
+                <i class="fas fa-users text-3xl text-gold-600 mb-6 group-hover:scale-110 transition"></i>
+                <h3 class="font-serif text-xl font-bold text-charcoal-900 mb-3">Family Law</h3>
+                <p class="text-stone-600 text-sm mb-6 leading-relaxed">Sensitive handling of Muslim Family Law matters including divorce (Talak), dower (Denmohar), and child custody (Hizanat).</p>
+                <ul class="text-xs text-charcoal-800 space-y-2 font-bold uppercase tracking-wide">
+                    <li><i class="fas fa-check text-gold-600 mr-2"></i> Succession Certificates</li>
+                    <li><i class="fas fa-check text-gold-600 mr-2"></i> Guardianship</li>
+                </ul>
+            </div>
+
+            <div class="service-card bg-white p-10 border-t-4 border-charcoal-900 shadow-sm group" data-category="corporate">
+                <i class="fas fa-copyright text-3xl text-gold-600 mb-6 group-hover:scale-110 transition"></i>
+                <h3 class="font-serif text-xl font-bold text-charcoal-900 mb-3">Intellectual Property</h3>
+                <p class="text-stone-600 text-sm mb-6 leading-relaxed">Protecting trademarks, patents, and copyrights. We handle registration with the DPDT and infringement litigation.</p>
+                <ul class="text-xs text-charcoal-800 space-y-2 font-bold uppercase tracking-wide">
+                    <li><i class="fas fa-check text-gold-600 mr-2"></i> Trademark Filing</li>
+                    <li><i class="fas fa-check text-gold-600 mr-2"></i> IP Litigation</li>
+                </ul>
+            </div>
+
+            <div class="service-card bg-white p-10 border-t-4 border-charcoal-900 shadow-sm group" data-category="special">
+                <i class="fas fa-hard-hat text-3xl text-gold-600 mb-6 group-hover:scale-110 transition"></i>
+                <h3 class="font-serif text-xl font-bold text-charcoal-900 mb-3">Labor & Employment</h3>
+                <p class="text-stone-600 text-sm mb-6 leading-relaxed">Ensuring compliance with the Bangladesh Labor Act, 2006. We advise RMG factories on worker safety, wages, and dismissal procedures.</p>
+                <ul class="text-xs text-charcoal-800 space-y-2 font-bold uppercase tracking-wide">
+                    <li><i class="fas fa-check text-gold-600 mr-2"></i> Employment Contracts</li>
+                    <li><i class="fas fa-check text-gold-600 mr-2"></i> Disciplinary Actions</li>
+                </ul>
+            </div>
+
+        </div>
+    </section>
+
+    <section class="py-20 px-6 bg-white border-t border-stone-200">
+        <div class="container mx-auto text-center">
+            <h2 class="font-serif text-3xl text-charcoal-900 font-bold mb-12">The Lexicon Protocol</h2>
+            <div class="grid md:grid-cols-4 gap-4">
+                <div class="p-6 border border-stone-100 bg-stone-50">
+                    <div class="text-4xl text-charcoal-900 font-serif font-bold mb-2">01</div>
+                    <h4 class="font-bold text-charcoal-900 uppercase text-xs tracking-widest mb-2">Consultation</h4>
+                    <p class="text-stone-500 text-xs">Merit assessment & fee quote.</p>
+                </div>
+                <div class="p-6 border border-stone-100 bg-stone-50">
+                    <div class="text-4xl text-charcoal-900 font-serif font-bold mb-2">02</div>
+                    <h4 class="font-bold text-charcoal-900 uppercase text-xs tracking-widest mb-2">Strategy</h4>
+                    <p class="text-stone-500 text-xs">Research & Drafting.</p>
+                </div>
+                <div class="p-6 border border-stone-100 bg-stone-50">
+                    <div class="text-4xl text-charcoal-900 font-serif font-bold mb-2">03</div>
+                    <h4 class="font-bold text-charcoal-900 uppercase text-xs tracking-widest mb-2">Action</h4>
+                    <p class="text-stone-500 text-xs">Filing & Court Hearing.</p>
+                </div>
+                <div class="p-6 border border-stone-100 bg-stone-50">
+                    <div class="text-4xl text-charcoal-900 font-serif font-bold mb-2">04</div>
+                    <h4 class="font-bold text-charcoal-900 uppercase text-xs tracking-widest mb-2">Decree</h4>
+                    <p class="text-stone-500 text-xs">Judgment Execution.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-16 px-6 bg-charcoal-900 text-white">
+        <div class="container mx-auto text-center">
+            <h3 class="font-serif text-2xl mb-8 opacity-90">Sectors We Serve</h3>
+            <div class="flex flex-wrap justify-center gap-4 text-xs font-bold uppercase tracking-widest">
+                <span class="px-6 py-3 border border-charcoal-700 hover:border-gold-600 hover:text-gold-600 transition">RMG & Textiles</span>
+                <span class="px-6 py-3 border border-charcoal-700 hover:border-gold-600 hover:text-gold-600 transition">Real Estate</span>
+                <span class="px-6 py-3 border border-charcoal-700 hover:border-gold-600 hover:text-gold-600 transition">Power & Energy</span>
+                <span class="px-6 py-3 border border-charcoal-700 hover:border-gold-600 hover:text-gold-600 transition">Telecommunications</span>
+                <span class="px-6 py-3 border border-charcoal-700 hover:border-gold-600 hover:text-gold-600 transition">Banking</span>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-20 px-6 bg-white section-divider">
+        <div class="container mx-auto max-w-3xl">
+            <h2 class="font-serif text-3xl text-charcoal-900 font-bold mb-10 text-center">Legal FAQs</h2>
+            <div class="space-y-4">
+                <div class="border border-stone-200">
+                    <button onclick="toggleFaq(this)" class="w-full flex justify-between items-center p-5 bg-stone-50 font-bold text-charcoal-900 text-sm hover:bg-stone-100 transition">
+                        <span>How long does it take to register a trademark?</span>
+                        <i class="fas fa-plus text-gold-600"></i>
+                    </button>
+                    <div class="hidden p-5 text-stone-600 text-sm border-t border-stone-200">It typically takes 18-24 months for the full process, from filing to issuance of the certificate, provided there are no oppositions.</div>
+                </div>
+                <div class="border border-stone-200">
+                    <button onclick="toggleFaq(this)" class="w-full flex justify-between items-center p-5 bg-stone-50 font-bold text-charcoal-900 text-sm hover:bg-stone-100 transition">
+                        <span>What is the cost of filing a Writ Petition?</span>
+                        <i class="fas fa-plus text-gold-600"></i>
+                    </button>
+                    <div class="hidden p-5 text-stone-600 text-sm border-t border-stone-200">Costs vary by complexity. It includes Court Fees, Advocate Fees, and Clerk charges. We provide a transparent breakdown before engagement.</div>
+                </div>
+                <div class="border border-stone-200">
+                    <button onclick="toggleFaq(this)" class="w-full flex justify-between items-center p-5 bg-stone-50 font-bold text-charcoal-900 text-sm hover:bg-stone-100 transition">
+                        <span>Can you help with foreign investment (FDI)?</span>
+                        <i class="fas fa-plus text-gold-600"></i>
+                    </button>
+                    <div class="hidden p-5 text-stone-600 text-sm border-t border-stone-200">Yes, we assist with BIDA recommendations, 18A permission for foreign loans, and work permits for expatriates.</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-20 px-6 bg-stone-100">
+        <div class="container mx-auto grid md:grid-cols-2 gap-12 items-center">
+            <div class="order-2 md:order-1">
+                <h2 class="font-serif text-3xl text-charcoal-900 font-bold mb-6">Why Choose Lexicon?</h2>
+                <ul class="space-y-6">
+                    <li class="flex gap-4">
+                        <div class="w-10 h-10 bg-gold-600 text-white rounded-full flex items-center justify-center shrink-0 font-bold">1</div>
+                        <div>
+                            <h4 class="font-bold text-charcoal-900">Supreme Court Enlisted</h4>
+                            <p class="text-xs text-stone-600 mt-1">Our partners have the right of audience in both High Court and Appellate Divisions.</p>
+                        </div>
+                    </li>
+                    <li class="flex gap-4">
+                        <div class="w-10 h-10 bg-gold-600 text-white rounded-full flex items-center justify-center shrink-0 font-bold">2</div>
+                        <div>
+                            <h4 class="font-bold text-charcoal-900">Transparent Billing</h4>
+                            <p class="text-xs text-stone-600 mt-1">No hidden costs. We outline advocate fees and actual court costs separately.</p>
+                        </div>
+                    </li>
+                    <li class="flex gap-4">
+                        <div class="w-10 h-10 bg-gold-600 text-white rounded-full flex items-center justify-center shrink-0 font-bold">3</div>
+                        <div>
+                            <h4 class="font-bold text-charcoal-900">Motijheel HQ</h4>
+                            <p class="text-xs text-stone-600 mt-1">Located in the heart of the business district for easy corporate access.</p>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+            <div class="order-1 md:order-2">
+                <img src="https://images.unsplash.com/photo-1453928582365-b6ad33cbcf64?q=80&w=1000" class="shadow-xl grayscale border-4 border-white">
+            </div>
+        </div>
+    </section>
+
+    <section class="py-16 px-6 bg-charcoal-800 text-white text-center">
+        <h3 class="font-serif text-xl mb-6">Legal Resources</h3>
+        <div class="flex flex-wrap justify-center gap-4">
+            <a href="#" class="flex items-center gap-2 border border-stone-600 px-6 py-3 text-xs uppercase hover:bg-gold-600 hover:text-charcoal-900 transition">
+                <i class="fas fa-file-pdf"></i> Company Act 1994
+            </a>
+            <a href="#" class="flex items-center gap-2 border border-stone-600 px-6 py-3 text-xs uppercase hover:bg-gold-600 hover:text-charcoal-900 transition">
+                <i class="fas fa-file-pdf"></i> Labor Act 2006
+            </a>
+            <a href="#" class="flex items-center gap-2 border border-stone-600 px-6 py-3 text-xs uppercase hover:bg-gold-600 hover:text-charcoal-900 transition">
+                <i class="fas fa-file-pdf"></i> Artha Rin Adalat Ain
+            </a>
+        </div>
+    </section>
+
+    <section class="py-20 px-6 bg-white text-center">
+        <h2 class="font-serif text-3xl text-charcoal-900 font-bold mb-4">Meet The Counsel</h2>
+        <p class="text-stone-600 mb-8 max-w-xl mx-auto">Led by Barristers and Senior Advocates with decades of courtroom experience.</p>
+        <a href="team.html" class="inline-block border-b-2 border-charcoal-900 text-charcoal-900 font-bold pb-1 hover:text-gold-600 hover:border-gold-600 transition">View Our Panel</a>
+    </section>
+
+    <section class="py-20 px-6 bg-stone-100 border-t border-stone-200">
+        <div class="container mx-auto max-w-2xl text-center">
+            <i class="far fa-envelope text-4xl text-gold-600 mb-4"></i>
+            <h2 class="font-serif text-2xl font-bold text-charcoal-900 mb-4">Legal Updates</h2>
+            <p class="text-stone-600 mb-6 text-sm">Subscribe for monthly updates on High Court precedents and regulatory changes.</p>
+            <form class="flex flex-col md:flex-row gap-4">
+                <input type="email" placeholder="Email Address" class="w-full p-3 border border-stone-300 focus:outline-gold-600">
+                <button class="bg-charcoal-900 text-white px-8 py-3 font-bold uppercase tracking-widest text-xs hover:bg-gold-600 transition">Subscribe</button>
+            </form>
+        </div>
+    </section>
+
+    <section class="py-20 px-6 bg-gold-600 text-center">
+        <h2 class="font-serif text-3xl font-bold text-charcoal-900 mb-4">Unsure of Your Legal Position?</h2>
+        <p class="text-charcoal-900 mb-8 font-bold">Book a diagnostic consultation today.</p>
+        <a href="booking.html" class="inline-block bg-charcoal-900 text-white px-10 py-4 font-bold uppercase tracking-widest hover:bg-white hover:text-charcoal-900 transition shadow-xl">Get Legal Advice</a>
+    </section>
+
+    <footer class="bg-charcoal-900 text-stone-400 pt-16 pb-8 border-t border-charcoal-800">
+        <div class="container mx-auto px-6 grid md:grid-cols-4 gap-12 mb-12">
+            <div>
+                <div class="text-2xl font-serif font-bold text-white mb-4">LEXICON</div>
+                <p class="text-xs leading-relaxed mb-6">A premier law chamber in Bangladesh.</p>
+            </div>
+            <div>
+                <h4 class="text-white font-bold mb-6 uppercase tracking-widest text-xs">Practice Areas</h4>
+                <ul class="space-y-2 text-xs">
+                    <li><a href="services.html" class="hover:text-gold-600">Corporate Law</a></li>
+                    <li><a href="services.html" class="hover:text-gold-600">Criminal Defense</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="text-white font-bold mb-6 uppercase tracking-widest text-xs">Quick Links</h4>
+                <ul class="space-y-2 text-xs">
+                    <li><a href="about.html" class="hover:text-gold-600">About Us</a></li>
+                    <li><a href="team.html" class="hover:text-gold-600">Our Panel</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="text-white font-bold mb-6 uppercase tracking-widest text-xs">Contact</h4>
+                <ul class="space-y-4 text-xs">
+                    <li class="flex gap-3"><i class="fas fa-map-marker-alt text-gold-600"></i> Motijheel C/A, Dhaka</li>
+                    <li class="flex gap-3"><i class="fas fa-phone text-gold-600"></i> +880 2 955-0000</li>
+                </ul>
+            </div>
+        </div>
+        <div class="container mx-auto px-6 border-t border-charcoal-800 pt-8 text-[10px] uppercase tracking-widest text-center">
+            <p>© 2026 Lexicon Chambers. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // 1. Mobile Menu
+        document.getElementById('mobileBtn').addEventListener('click', () => {
+            document.getElementById('mobileMenu').classList.toggle('hidden');
+        });
+
+        // 2. FAQ Toggle
+        function toggleFaq(btn) {
+            const content = btn.nextElementSibling;
+            const icon = btn.querySelector('i');
+            content.classList.toggle('hidden');
+            if(!content.classList.contains('hidden')) {
+                icon.classList.remove('fa-plus');
+                icon.classList.add('fa-minus');
+            } else {
+                icon.classList.remove('fa-minus');
+                icon.classList.add('fa-plus');
+            }
+        }
+
+        // 3. Filter Logic
+        function filterServices(category) {
+            // Button Styles
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.classList.remove('active', 'bg-charcoal-900', 'text-white');
+            });
+            event.target.classList.add('active', 'bg-charcoal-900', 'text-white');
+
+            // Card Display
+            const cards = document.querySelectorAll('.service-card');
+            cards.forEach(card => {
+                if (category === 'all' || card.getAttribute('data-category') === category) {
+                    card.style.display = 'block';
+                    card.classList.add('fade-in');
+                } else {
+                    card.style.display = 'none';
+                    card.classList.remove('fade-in');
+                }
+            });
+        }
+    </script>
+</body>
+</html>

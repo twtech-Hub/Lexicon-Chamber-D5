@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Legal Library | Lexicon Chambers</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@300;400;700;900&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        charcoal: { 900: '#1c1c1c', 800: '#2d2d2d' },
+                        gold: { 600: '#D4AF37', 700: '#AA8C2C', 100: '#F9F1D8' },
+                        stone: { 50: '#fafaf9', 100: '#f5f5f4', 200: '#e7e5e4' }
+                    },
+                    fontFamily: {
+                        serif: ['Merriweather', 'serif'],
+                        sans: ['Lato', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .blog-card { transition: all 0.3s ease; }
+        .blog-card:hover { transform: translateY(-4px); box-shadow: 0 10px 20px rgba(0,0,0,0.1); }
+        .sidebar-link:hover { padding-left: 10px; color: #D4AF37; }
+        .sidebar-link { transition: all 0.2s ease; }
+    </style>
+</head>
+<body class="font-sans text-charcoal-800 bg-stone-50 antialiased selection:bg-gold-600 selection:text-white">
+
+    <div class="bg-charcoal-900 text-stone-200 py-3 border-b border-charcoal-800">
+        <div class="container mx-auto px-6 flex flex-col md:flex-row justify-between items-center text-xs tracking-widest uppercase">
+            <div class="flex gap-6 mb-2 md:mb-0">
+                <span><i class="fas fa-gavel text-gold-600 mr-2"></i>Est. 1995</span>
+                <span><i class="fas fa-map-marker-alt text-gold-600 mr-2"></i>Motijheel, Dhaka</span>
+            </div>
+            <div class="flex gap-6">
+                <a href="#" class="hover:text-gold-600 transition">Emergency Bail: +880 1711-000000</a>
+                <span class="text-charcoal-800">|</span>
+                <a href="#" class="hover:text-gold-600 transition">Client Portal</a>
+            </div>
+        </div>
+    </div>
+
+    <nav id="navbar" class="bg-white sticky top-0 z-50 shadow-lg border-t-4 border-gold-600 transition-all duration-300">
+        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <div class="flex items-center gap-3 group cursor-pointer" onclick="window.location.href='index.html'">
+                <div class="w-12 h-12 bg-charcoal-900 text-gold-600 flex items-center justify-center text-2xl font-serif font-bold rounded-sm border border-gold-600 group-hover:bg-gold-600 group-hover:text-white transition">L</div>
+                <div>
+                    <h1 class="font-serif text-2xl text-charcoal-900 font-black leading-none tracking-tight">LEXICON</h1>
+                    <p class="text-[10px] text-gold-700 tracking-[0.3em] uppercase font-bold">Chambers & Partners</p>
+                </div>
+            </div>
+            <ul class="hidden md:flex gap-8 text-xs font-bold text-charcoal-900 uppercase tracking-widest items-center">
+                <li><a href="index.html" class="hover:text-gold-600 transition">Home</a></li>
+                <li><a href="about.html" class="hover:text-gold-600 transition">The Chamber</a></li>
+                <li><a href="services.html" class="hover:text-gold-600 transition">Practice</a></li>
+                <li><a href="team.html" class="hover:text-gold-600 transition">Panel</a></li>
+                <li><a href="cases.html" class="hover:text-gold-600 transition">Judgments</a></li>
+                <li><a href="blog.html" class="text-gold-600 border-b-2 border-gold-600 pb-1">Library</a></li>
+                <li><a href="booking.html" class="px-6 py-3 bg-charcoal-900 text-white hover:bg-gold-600 transition">Book Consultation</a></li>
+            </ul>
+            <button id="mobileBtn" class="md:hidden text-2xl text-charcoal-900"><i class="fas fa-bars"></i></button>
+        </div>
+        <div id="mobileMenu" class="hidden bg-charcoal-900 text-white p-6 md:hidden border-t border-gold-600">
+            <ul class="space-y-4 text-center uppercase text-sm tracking-widest">
+                <li><a href="index.html" class="block">Home</a></li>
+                <li><a href="blog.html" class="block text-gold-600">Library</a></li>
+                <li><a href="booking.html" class="block bg-gold-600 text-charcoal-900 py-2 font-bold mt-4">Book Now</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <header class="bg-charcoal-900 py-24 text-center text-white px-6 relative">
+        <div class="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/wood-pattern.png')] opacity-10"></div>
+        <div class="relative z-10 max-w-4xl mx-auto animate-fade-in-up">
+            <h1 class="font-serif text-4xl md:text-5xl font-black mb-4">The Legal Library</h1>
+            <div class="w-24 h-1 bg-gold-600 mx-auto mb-6"></div>
+            <p class="text-stone-300 text-lg font-light leading-relaxed">
+                Insights, Analysis, and Plain-English Guides to Bangladeshi Law.
+            </p>
+        </div>
+    </header>
+
+    <section class="py-12 px-6 bg-white border-b border-stone-200">
+        <div class="container mx-auto max-w-6xl">
+            <div class="flex flex-col md:flex-row gap-12 items-center">
+                <div class="md:w-3/5 overflow-hidden border-4 border-stone-100 shadow-lg">
+                    <img src="https://images.unsplash.com/photo-1450101499163-c8848c66ca85?q=80&w=1000" class="w-full h-80 object-cover hover:scale-105 transition duration-700">
+                </div>
+                <div class="md:w-2/5">
+                    <div class="inline-block bg-gold-600 text-white px-3 py-1 text-[10px] font-bold uppercase tracking-widest mb-4">Editor's Pick</div>
+                    <h2 class="font-serif text-3xl font-bold text-charcoal-900 mb-4 hover:text-gold-600 transition cursor-pointer">Buying Land in Dhaka: A Legal Checklist</h2>
+                    <p class="text-stone-600 text-sm mb-6 leading-relaxed">
+                        A comprehensive guide to verifying CS, SA, and RS Khatian records before signing any deed. Avoid common property scams in Bangladesh.
+                    </p>
+                    <div class="flex items-center gap-4 text-xs font-bold text-stone-500">
+                        <span><i class="far fa-calendar mr-1"></i> Oct 24, 2025</span>
+                        <span><i class="far fa-user mr-1"></i> Barrister R. Islam</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-8 px-6 bg-stone-100 sticky top-[80px] z-30 shadow-sm border-b border-stone-200">
+        <div class="container mx-auto max-w-6xl flex flex-col md:flex-row justify-between items-center gap-6">
+            <div class="flex gap-4">
+                <button onclick="filterPosts('all')" class="text-xs font-bold uppercase tracking-widest text-charcoal-900 border-b-2 border-charcoal-900 pb-1">All Topics</button>
+                <button onclick="filterPosts('corporate')" class="text-xs font-bold uppercase tracking-widest text-stone-500 hover:text-charcoal-900 transition">Corporate</button>
+                <button onclick="filterPosts('property')" class="text-xs font-bold uppercase tracking-widest text-stone-500 hover:text-charcoal-900 transition">Property</button>
+                <button onclick="filterPosts('family')" class="text-xs font-bold uppercase tracking-widest text-stone-500 hover:text-charcoal-900 transition">Family</button>
+            </div>
+            <div class="relative w-full md:w-1/3">
+                <input type="text" id="searchInput" placeholder="Search library (e.g. 'Divorce', 'Tax')..." class="w-full p-3 pl-10 bg-white border border-stone-300 focus:outline-gold-600 text-sm font-serif">
+                <i class="fas fa-search absolute left-3 top-3.5 text-stone-400"></i>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-16 px-6 bg-white min-h-[800px]">
+        <div class="container mx-auto max-w-6xl flex flex-col lg:flex-row gap-12">
+            
+            <div class="lg:w-2/3">
+                <div class="grid md:grid-cols-2 gap-8" id="blogGrid">
+                    
+                    <article class="blog-card bg-stone-50 border border-stone-100 group cursor-pointer" data-category="corporate" data-title="company registration rjsc">
+                        <div class="h-48 overflow-hidden relative">
+                            <img src="https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?q=80&w=1000" class="w-full h-full object-cover">
+                            <div class="absolute top-4 left-4 bg-charcoal-900 text-white px-2 py-1 text-[10px] uppercase font-bold tracking-widest">Corporate</div>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="font-serif text-lg font-bold text-charcoal-900 mb-3 group-hover:text-gold-600 transition">RJSC Registration: Step-by-Step Guide</h3>
+                            <p class="text-xs text-stone-500 mb-4 line-clamp-3">Understanding the new online submission process for Private Limited Companies in Bangladesh.</p>
+                            <span class="text-[10px] font-bold uppercase text-charcoal-900 border-b border-gold-600 pb-1">Read Article</span>
+                        </div>
+                    </article>
+
+                    <article class="blog-card bg-stone-50 border border-stone-100 group cursor-pointer" data-category="family" data-title="divorce custody child">
+                        <div class="h-48 overflow-hidden relative">
+                            <img src="https://images.unsplash.com/photo-1633613286991-611fe299c4be?q=80&w=1000" class="w-full h-full object-cover">
+                            <div class="absolute top-4 left-4 bg-charcoal-900 text-white px-2 py-1 text-[10px] uppercase font-bold tracking-widest">Family Law</div>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="font-serif text-lg font-bold text-charcoal-900 mb-3 group-hover:text-gold-600 transition">Child Custody Laws Explained</h3>
+                            <p class="text-xs text-stone-500 mb-4 line-clamp-3">How the Family Courts in Dhaka determine the 'Welfare of the Minor' in contested custody battles.</p>
+                            <span class="text-[10px] font-bold uppercase text-charcoal-900 border-b border-gold-600 pb-1">Read Article</span>
+                        </div>
+                    </article>
+
+                    <article class="blog-card bg-stone-50 border border-stone-100 group cursor-pointer" data-category="property" data-title="power attorney heba land">
+                        <div class="h-48 overflow-hidden relative">
+                            <img src="https://images.unsplash.com/photo-1560518883-ce09059ee971?q=80&w=1000" class="w-full h-full object-cover">
+                            <div class="absolute top-4 left-4 bg-charcoal-900 text-white px-2 py-1 text-[10px] uppercase font-bold tracking-widest">Property</div>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="font-serif text-lg font-bold text-charcoal-900 mb-3 group-hover:text-gold-600 transition">Power of Attorney Risks</h3>
+                            <p class="text-xs text-stone-500 mb-4 line-clamp-3">Why you must be careful when granting Irrevocable Power of Attorney to developers.</p>
+                            <span class="text-[10px] font-bold uppercase text-charcoal-900 border-b border-gold-600 pb-1">Read Article</span>
+                        </div>
+                    </article>
+
+                    <article class="blog-card bg-stone-50 border border-stone-100 group cursor-pointer" data-category="criminal" data-title="cyber security act bail">
+                        <div class="h-48 overflow-hidden relative">
+                            <img src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?q=80&w=1000" class="w-full h-full object-cover">
+                            <div class="absolute top-4 left-4 bg-charcoal-900 text-white px-2 py-1 text-[10px] uppercase font-bold tracking-widest">Criminal</div>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="font-serif text-lg font-bold text-charcoal-900 mb-3 group-hover:text-gold-600 transition">Cyber Security Act 2023</h3>
+                            <p class="text-xs text-stone-500 mb-4 line-clamp-3">Key differences from the Digital Security Act and what it means for online speech.</p>
+                            <span class="text-[10px] font-bold uppercase text-charcoal-900 border-b border-gold-600 pb-1">Read Article</span>
+                        </div>
+                    </article>
+
+                    <article class="blog-card bg-stone-50 border border-stone-100 group cursor-pointer" data-category="corporate" data-title="check dishonor ni act">
+                        <div class="h-48 overflow-hidden relative">
+                            <img src="https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?q=80&w=1000" class="w-full h-full object-cover">
+                            <div class="absolute top-4 left-4 bg-charcoal-900 text-white px-2 py-1 text-[10px] uppercase font-bold tracking-widest">Banking</div>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="font-serif text-lg font-bold text-charcoal-900 mb-3 group-hover:text-gold-600 transition">Cheque Dishonor Defenses</h3>
+                            <p class="text-xs text-stone-500 mb-4 line-clamp-3">Legal strategies for defending Section 138 cases when the cheque was for security.</p>
+                            <span class="text-[10px] font-bold uppercase text-charcoal-900 border-b border-gold-600 pb-1">Read Article</span>
+                        </div>
+                    </article>
+
+                     <article class="blog-card bg-stone-50 border border-stone-100 group cursor-pointer" data-category="property" data-title="succession inheritance">
+                        <div class="h-48 overflow-hidden relative">
+                            <img src="https://images.unsplash.com/photo-1575505586569-646b2ca898fc?q=80&w=1000" class="w-full h-full object-cover">
+                            <div class="absolute top-4 left-4 bg-charcoal-900 text-white px-2 py-1 text-[10px] uppercase font-bold tracking-widest">Property</div>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="font-serif text-lg font-bold text-charcoal-900 mb-3 group-hover:text-gold-600 transition">Succession Certificates 101</h3>
+                            <p class="text-xs text-stone-500 mb-4 line-clamp-3">How to legally distribute the bank assets of a deceased family member.</p>
+                            <span class="text-[10px] font-bold uppercase text-charcoal-900 border-b border-gold-600 pb-1">Read Article</span>
+                        </div>
+                    </article>
+
+                </div>
+                
+                <div class="flex justify-center mt-12 gap-2">
+                    <button class="w-10 h-10 border border-charcoal-900 bg-charcoal-900 text-white font-bold">1</button>
+                    <button class="w-10 h-10 border border-stone-300 hover:bg-stone-100 font-bold text-charcoal-900">2</button>
+                    <button class="w-10 h-10 border border-stone-300 hover:bg-stone-100 font-bold text-charcoal-900">3</button>
+                </div>
+            </div>
+
+            <div class="lg:w-1/3 space-y-10">
+                
+                <div class="bg-stone-50 p-8 border border-stone-200">
+                    <h4 class="font-serif text-xl font-bold text-charcoal-900 mb-6 border-b border-gold-600 pb-2 inline-block">Categories</h4>
+                    <ul class="space-y-3 text-sm font-bold text-stone-600 uppercase tracking-wide">
+                        <li><a href="#" class="sidebar-link block border-b border-stone-200 pb-2">Corporate Law (12)</a></li>
+                        <li><a href="#" class="sidebar-link block border-b border-stone-200 pb-2">Land & Property (08)</a></li>
+                        <li><a href="#" class="sidebar-link block border-b border-stone-200 pb-2">Criminal Defense (05)</a></li>
+                        <li><a href="#" class="sidebar-link block border-b border-stone-200 pb-2">Family Law (04)</a></li>
+                        <li><a href="#" class="sidebar-link block pb-2">Banking & Finance (07)</a></li>
+                    </ul>
+                </div>
+
+                <div class="bg-charcoal-900 p-8 text-white">
+                    <h4 class="font-serif text-xl font-bold mb-6 border-b border-gold-600 pb-2 inline-block">Recent Wins</h4>
+                    <div class="space-y-6">
+                        <div>
+                            <p class="text-[10px] text-gold-600 font-bold uppercase mb-1">Jan 2026 • High Court</p>
+                            <h5 class="font-bold text-sm">Writ Petition No. 45XX Allowed</h5>
+                            <p class="text-xs text-stone-400 mt-1">Illegal eviction stay order granted.</p>
+                        </div>
+                        <div>
+                            <p class="text-[10px] text-gold-600 font-bold uppercase mb-1">Dec 2025 • Sessions Court</p>
+                            <h5 class="font-bold text-sm">State vs. Rahim</h5>
+                            <p class="text-xs text-stone-400 mt-1">Acquittal in Narcotics Case.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div>
+                    <h4 class="font-serif text-xl font-bold text-charcoal-900 mb-6 border-b border-gold-600 pb-2 inline-block">Popular Tags</h4>
+                    <div class="flex flex-wrap gap-2 text-[10px] font-bold uppercase tracking-widest">
+                        <span class="bg-stone-100 px-3 py-2 text-charcoal-900 hover:bg-gold-600 hover:text-white transition cursor-pointer">Bail</span>
+                        <span class="bg-stone-100 px-3 py-2 text-charcoal-900 hover:bg-gold-600 hover:text-white transition cursor-pointer">Divorce</span>
+                        <span class="bg-stone-100 px-3 py-2 text-charcoal-900 hover:bg-gold-600 hover:text-white transition cursor-pointer">Land Tax</span>
+                        <span class="bg-stone-100 px-3 py-2 text-charcoal-900 hover:bg-gold-600 hover:text-white transition cursor-pointer">VAT</span>
+                        <span class="bg-stone-100 px-3 py-2 text-charcoal-900 hover:bg-gold-600 hover:text-white transition cursor-pointer">Trade License</span>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <section class="py-20 px-6 bg-stone-100 border-t border-stone-200">
+        <div class="container mx-auto text-center max-w-2xl">
+            <i class="far fa-envelope text-4xl text-gold-600 mb-4"></i>
+            <h2 class="font-serif text-2xl font-bold text-charcoal-900 mb-2">Legal Updates to Your Inbox</h2>
+            <p class="text-stone-600 mb-6 text-sm">Stay ahead of regulatory changes in Bangladesh.</p>
+            <form class="flex flex-col md:flex-row gap-4">
+                <input type="email" placeholder="Email Address" class="w-full p-3 border border-stone-300 focus:outline-gold-600 font-serif">
+                <button class="bg-charcoal-900 text-white px-8 py-3 font-bold uppercase tracking-widest text-xs hover:bg-gold-600 transition">Subscribe</button>
+            </form>
+        </div>
+    </section>
+
+    <section class="py-16 px-6 bg-white border-t border-stone-200">
+        <div class="container mx-auto">
+            <h3 class="font-serif text-xl text-center font-bold text-charcoal-900 mb-8">Essential Documents (PDF)</h3>
+            <div class="grid md:grid-cols-4 gap-4 text-center">
+                <a href="#" class="block p-4 border border-stone-200 hover:border-gold-600 transition group">
+                    <i class="fas fa-file-pdf text-2xl text-charcoal-900 mb-2 group-hover:text-gold-600"></i>
+                    <p class="text-xs font-bold uppercase">Company Act 1994</p>
+                </a>
+                <a href="#" class="block p-4 border border-stone-200 hover:border-gold-600 transition group">
+                    <i class="fas fa-file-pdf text-2xl text-charcoal-900 mb-2 group-hover:text-gold-600"></i>
+                    <p class="text-xs font-bold uppercase">Labor Act 2006</p>
+                </a>
+                <a href="#" class="block p-4 border border-stone-200 hover:border-gold-600 transition group">
+                    <i class="fas fa-file-pdf text-2xl text-charcoal-900 mb-2 group-hover:text-gold-600"></i>
+                    <p class="text-xs font-bold uppercase">Penal Code 1860</p>
+                </a>
+                <a href="#" class="block p-4 border border-stone-200 hover:border-gold-600 transition group">
+                    <i class="fas fa-file-pdf text-2xl text-charcoal-900 mb-2 group-hover:text-gold-600"></i>
+                    <p class="text-xs font-bold uppercase">Tax Ordinance 1984</p>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-8 px-6 bg-stone-50 border-t border-stone-200 text-center">
+        <p class="text-[10px] text-stone-400 uppercase tracking-wide max-w-3xl mx-auto">
+            Disclaimer: The information provided on this website does not constitute legal advice. Accessing this content does not create an attorney-client relationship. Please consult a qualified advocate for advice regarding your specific situation.
+        </p>
+    </section>
+
+    <section class="py-20 px-6 bg-gold-600 text-center">
+        <h2 class="font-serif text-3xl font-bold text-charcoal-900 mb-4">Need Specific Advice?</h2>
+        <p class="text-charcoal-900 mb-8 font-bold">Book a consultation with our subject matter experts.</p>
+        <a href="booking.html" class="inline-block bg-charcoal-900 text-white px-10 py-4 font-bold uppercase tracking-widest hover:bg-white hover:text-charcoal-900 transition shadow-xl">Book Appointment</a>
+    </section>
+
+    <footer class="bg-charcoal-900 text-stone-400 pt-16 pb-8 border-t border-charcoal-800">
+        <div class="container mx-auto px-6 grid md:grid-cols-4 gap-12 mb-12">
+            <div>
+                <div class="text-2xl font-serif font-bold text-white mb-4">LEXICON</div>
+                <p class="text-xs leading-relaxed mb-6">A premier law chamber in Bangladesh.</p>
+            </div>
+            <div>
+                <h4 class="text-white font-bold mb-6 uppercase tracking-widest text-xs">Practice Areas</h4>
+                <ul class="space-y-2 text-xs">
+                    <li><a href="services.html" class="hover:text-gold-600">Corporate Law</a></li>
+                    <li><a href="services.html" class="hover:text-gold-600">Criminal Defense</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="text-white font-bold mb-6 uppercase tracking-widest text-xs">Quick Links</h4>
+                <ul class="space-y-2 text-xs">
+                    <li><a href="about.html" class="hover:text-gold-600">About Us</a></li>
+                    <li><a href="team.html" class="hover:text-gold-600">Our Panel</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="text-white font-bold mb-6 uppercase tracking-widest text-xs">Contact</h4>
+                <ul class="space-y-4 text-xs">
+                    <li class="flex gap-3"><i class="fas fa-map-marker-alt text-gold-600"></i> Motijheel C/A, Dhaka</li>
+                    <li class="flex gap-3"><i class="fas fa-phone text-gold-600"></i> +880 2 955-0000</li>
+                </ul>
+            </div>
+        </div>
+        <div class="container mx-auto px-6 border-t border-charcoal-800 pt-8 text-[10px] uppercase tracking-widest text-center">
+            <p>© 2026 Lexicon Chambers. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // 1. Mobile Menu
+        document.getElementById('mobileBtn').addEventListener('click', () => {
+            document.getElementById('mobileMenu').classList.toggle('hidden');
+        });
+
+        // 2. Search & Filter Logic
+        const searchInput = document.getElementById('searchInput');
+        const blogCards = document.querySelectorAll('.blog-card');
+        
+        // Filter by Category Button
+        function filterPosts(category) {
+            blogCards.forEach(card => {
+                const cat = card.getAttribute('data-category');
+                if (category === 'all' || cat === category) {
+                    card.parentElement.style.display = 'block'; // Ensure grid alignment
+                    card.style.display = 'block';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+
+        // Live Search
+        searchInput.addEventListener('keyup', (e) => {
+            const term = e.target.value.toLowerCase();
+            blogCards.forEach(card => {
+                const title = card.getAttribute('data-title').toLowerCase();
+                const text = card.innerText.toLowerCase();
+                if (title.includes(term) || text.includes(term)) {
+                    card.style.display = 'block';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        });
+    </script>
+</body>
+</html>

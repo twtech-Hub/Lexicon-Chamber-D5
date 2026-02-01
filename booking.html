@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Consultation | Lexicon Chambers</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@300;400;700;900&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        charcoal: { 900: '#1c1c1c', 800: '#2d2d2d' },
+                        gold: { 600: '#D4AF37', 700: '#AA8C2C', 100: '#F9F1D8' },
+                        stone: { 50: '#fafaf9', 100: '#f5f5f4', 200: '#e7e5e4' }
+                    },
+                    fontFamily: {
+                        serif: ['Merriweather', 'serif'],
+                        sans: ['Lato', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .form-radio:checked + div { border-color: #D4AF37; background-color: #F9F1D8; color: #1c1c1c; }
+        .booking-step { transition: opacity 0.3s ease-in-out; }
+    </style>
+</head>
+<body class="font-sans text-charcoal-800 bg-stone-50 antialiased selection:bg-gold-600 selection:text-white">
+
+    <div class="bg-charcoal-900 text-stone-200 py-3 border-b border-charcoal-800">
+        <div class="container mx-auto px-6 flex flex-col md:flex-row justify-between items-center text-xs tracking-widest uppercase">
+            <div class="flex gap-6 mb-2 md:mb-0">
+                <span><i class="fas fa-gavel text-gold-600 mr-2"></i>Est. 1995</span>
+                <span><i class="fas fa-map-marker-alt text-gold-600 mr-2"></i>Motijheel, Dhaka</span>
+            </div>
+            <div class="flex gap-6">
+                <a href="#" class="hover:text-gold-600 transition">Emergency Bail: +880 1711-000000</a>
+                <span class="text-charcoal-800">|</span>
+                <a href="#" class="hover:text-gold-600 transition">Client Portal</a>
+            </div>
+        </div>
+    </div>
+
+    <nav id="navbar" class="bg-white sticky top-0 z-50 shadow-lg border-t-4 border-gold-600 transition-all duration-300">
+        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <div class="flex items-center gap-3 group cursor-pointer" onclick="window.location.href='index.html'">
+                <div class="w-12 h-12 bg-charcoal-900 text-gold-600 flex items-center justify-center text-2xl font-serif font-bold rounded-sm border border-gold-600 group-hover:bg-gold-600 group-hover:text-white transition">L</div>
+                <div>
+                    <h1 class="font-serif text-2xl text-charcoal-900 font-black leading-none tracking-tight">LEXICON</h1>
+                    <p class="text-[10px] text-gold-700 tracking-[0.3em] uppercase font-bold">Chambers & Partners</p>
+                </div>
+            </div>
+            <ul class="hidden md:flex gap-8 text-xs font-bold text-charcoal-900 uppercase tracking-widest items-center">
+                <li><a href="index.html" class="hover:text-gold-600 transition">Home</a></li>
+                <li><a href="about.html" class="hover:text-gold-600 transition">The Chamber</a></li>
+                <li><a href="services.html" class="hover:text-gold-600 transition">Practice</a></li>
+                <li><a href="team.html" class="hover:text-gold-600 transition">Panel</a></li>
+                <li><a href="cases.html" class="hover:text-gold-600 transition">Judgments</a></li>
+                <li><a href="booking.html" class="px-6 py-3 bg-charcoal-900 text-white hover:bg-gold-600 transition">Book Consultation</a></li>
+            </ul>
+            <button id="mobileBtn" class="md:hidden text-2xl text-charcoal-900"><i class="fas fa-bars"></i></button>
+        </div>
+        <div id="mobileMenu" class="hidden bg-charcoal-900 text-white p-6 md:hidden border-t border-gold-600">
+            <ul class="space-y-4 text-center uppercase text-sm tracking-widest">
+                <li><a href="index.html" class="block">Home</a></li>
+                <li><a href="booking.html" class="block bg-gold-600 text-charcoal-900 py-2 font-bold mt-4">Book Now</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <header class="bg-charcoal-900 py-20 text-center text-white px-6">
+        <div class="max-w-3xl mx-auto">
+            <h1 class="font-serif text-4xl font-bold mb-4">Secure Your Legal Counsel</h1>
+            <p class="text-stone-300 text-lg font-light">
+                Book a private, privileged consultation with our Senior Associates.
+            </p>
+        </div>
+    </header>
+
+    <section class="py-16 px-6 bg-stone-50">
+        <div class="container mx-auto max-w-6xl shadow-2xl bg-white flex flex-col lg:flex-row min-h-[700px]">
+            
+            <div class="lg:w-1/3 bg-charcoal-900 text-white p-10 flex flex-col justify-between relative overflow-hidden">
+                <div class="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/wood-pattern.png')] opacity-10"></div>
+                
+                <div class="relative z-10">
+                    <h3 class="font-serif text-2xl font-bold text-gold-600 mb-8">Consultation Benefits</h3>
+                    <ul class="space-y-6">
+                        <li class="flex gap-4 items-start">
+                            <i class="fas fa-file-contract text-gold-600 mt-1"></i>
+                            <div>
+                                <h4 class="font-bold text-sm uppercase">Case Merit Review</h4>
+                                <p class="text-xs text-stone-400 mt-1">We analyze if your case has legal standing before filing.</p>
+                            </div>
+                        </li>
+                        <li class="flex gap-4 items-start">
+                            <i class="fas fa-coins text-gold-600 mt-1"></i>
+                            <div>
+                                <h4 class="font-bold text-sm uppercase">Cost Estimation</h4>
+                                <p class="text-xs text-stone-400 mt-1">Transparent breakdown of court fees and professional charges.</p>
+                            </div>
+                        </li>
+                        <li class="flex gap-4 items-start">
+                            <i class="fas fa-user-shield text-gold-600 mt-1"></i>
+                            <div>
+                                <h4 class="font-bold text-sm uppercase">Privacy Guaranteed</h4>
+                                <p class="text-xs text-stone-400 mt-1">Full attorney-client privilege applies from the first meeting.</p>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="relative z-10 mt-12 pt-8 border-t border-charcoal-700">
+                    <p class="text-xs text-stone-400 uppercase tracking-widest mb-1">Standard Fee</p>
+                    <p class="text-3xl font-serif font-bold text-white">BDT 5,000</p>
+                    <p class="text-[10px] text-gold-600 mt-2 italic">*Fee is adjustable against final retainer if case is accepted.</p>
+                </div>
+            </div>
+
+            <div class="lg:w-2/3 p-10 lg:p-16">
+                
+                <div class="flex justify-center gap-6 mb-10">
+                    <label class="cursor-pointer">
+                        <input type="radio" name="clientType" value="individual" class="hidden form-radio" checked onchange="toggleClientFields()">
+                        <div class="px-6 py-2 border border-stone-300 rounded-sm text-xs font-bold uppercase tracking-widest text-stone-500 hover:border-gold-600 transition">Individual</div>
+                    </label>
+                    <label class="cursor-pointer">
+                        <input type="radio" name="clientType" value="corporate" class="hidden form-radio" onchange="toggleClientFields()">
+                        <div class="px-6 py-2 border border-stone-300 rounded-sm text-xs font-bold uppercase tracking-widest text-stone-500 hover:border-gold-600 transition">Corporate</div>
+                    </label>
+                </div>
+
+                <form id="bookingForm" class="space-y-6">
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div>
+                            <label class="block text-xs font-bold text-charcoal-900 uppercase tracking-widest mb-2">Full Name</label>
+                            <input type="text" class="w-full p-3 border border-stone-300 focus:outline-none focus:border-gold-600 font-serif bg-stone-50" required>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-charcoal-900 uppercase tracking-widest mb-2">Phone Number</label>
+                            <input type="tel" placeholder="+880" class="w-full p-3 border border-stone-300 focus:outline-none focus:border-gold-600 font-serif bg-stone-50" required>
+                        </div>
+                    </div>
+
+                    <div id="corporateFields" class="hidden grid md:grid-cols-2 gap-6 bg-stone-100 p-4 border border-stone-200">
+                        <div>
+                            <label class="block text-xs font-bold text-charcoal-900 uppercase tracking-widest mb-2">Company Name</label>
+                            <input type="text" class="w-full p-3 border border-stone-300 focus:outline-none focus:border-gold-600 bg-white">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-charcoal-900 uppercase tracking-widest mb-2">Designation</label>
+                            <input type="text" class="w-full p-3 border border-stone-300 focus:outline-none focus:border-gold-600 bg-white">
+                        </div>
+                    </div>
+
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div>
+                            <label class="block text-xs font-bold text-charcoal-900 uppercase tracking-widest mb-2">Legal Area</label>
+                            <select class="w-full p-3 border border-stone-300 focus:outline-none focus:border-gold-600 bg-stone-50 text-sm">
+                                <option>Civil Litigation</option>
+                                <option>Criminal Defense</option>
+                                <option>Corporate / RJSC</option>
+                                <option>Land & Property</option>
+                                <option>Family / Divorce</option>
+                                <option>Writ / High Court</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-charcoal-900 uppercase tracking-widest mb-2">Preferred Date</label>
+                            <input type="date" class="w-full p-3 border border-stone-300 focus:outline-none focus:border-gold-600 bg-stone-50 text-sm" required>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold text-charcoal-900 uppercase tracking-widest mb-2">Brief Description</label>
+                        <textarea rows="4" class="w-full p-3 border border-stone-300 focus:outline-none focus:border-gold-600 bg-stone-50 text-sm" placeholder="Please describe your legal issue..."></textarea>
+                    </div>
+
+                    <button type="submit" class="w-full bg-charcoal-900 text-white py-4 font-bold uppercase tracking-widest hover:bg-gold-600 transition shadow-lg mt-4">
+                        Confirm Appointment Request
+                    </button>
+                </form>
+
+                <div id="successMsg" class="hidden text-center py-20">
+                    <div class="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-6">
+                        <i class="fas fa-check text-green-600 text-2xl"></i>
+                    </div>
+                    <h3 class="font-serif text-2xl font-bold text-charcoal-900 mb-2">Request Received</h3>
+                    <p class="text-stone-600 text-sm mb-6">Our Chamber Clerk will contact you shortly to finalize the time slot.</p>
+                    <button onclick="location.reload()" class="text-xs font-bold border-b border-charcoal-900 uppercase tracking-widest">Book Another</button>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <section class="py-16 px-6 bg-white border-t border-stone-200">
+        <div class="container mx-auto max-w-4xl text-center">
+            <h3 class="font-serif text-xl font-bold text-charcoal-900 mb-8">Payment Methods</h3>
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="p-6 border border-stone-200 hover:border-gold-600 transition">
+                    <i class="fas fa-money-check-alt text-3xl text-charcoal-900 mb-4"></i>
+                    <h4 class="font-bold text-sm uppercase mb-2">Bank Transfer</h4>
+                    <p class="text-xs text-stone-500">Dutch-Bangla Bank Ltd.<br>A/C: Lexicon Chambers<br>Branch: Motijheel</p>
+                </div>
+                <div class="p-6 border border-stone-200 hover:border-gold-600 transition">
+                    <i class="fas fa-mobile-alt text-3xl text-charcoal-900 mb-4"></i>
+                    <h4 class="font-bold text-sm uppercase mb-2">Mobile Banking</h4>
+                    <p class="text-xs text-stone-500">bKash / Nagad<br>Merchant: 017XX-XXXXXX<br>Ref: Your Name</p>
+                </div>
+                <div class="p-6 border border-stone-200 hover:border-gold-600 transition">
+                    <i class="fas fa-wallet text-3xl text-charcoal-900 mb-4"></i>
+                    <h4 class="font-bold text-sm uppercase mb-2">Cash</h4>
+                    <p class="text-xs text-stone-500">Accepted at the front desk<br>before the consultation.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-12 px-6 bg-stone-100 border-t border-stone-200">
+        <div class="container mx-auto max-w-2xl text-center">
+            <h3 class="font-serif text-lg font-bold text-charcoal-900 mb-6">Chamber Hours</h3>
+            <div class="grid grid-cols-2 gap-4 text-sm">
+                <div class="text-right text-stone-500">Sunday - Thursday</div>
+                <div class="text-left font-bold text-charcoal-900">10:00 AM - 8:00 PM</div>
+                <div class="text-right text-stone-500">Saturday</div>
+                <div class="text-left font-bold text-charcoal-900">11:00 AM - 5:00 PM</div>
+                <div class="text-right text-stone-500">Friday</div>
+                <div class="text-left font-bold text-red-600">Closed</div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-16 px-6 bg-white">
+        <div class="container mx-auto max-w-3xl">
+            <h3 class="font-serif text-xl font-bold text-charcoal-900 mb-8 text-center">Booking FAQs</h3>
+            <div class="space-y-4">
+                <div class="border border-stone-200 p-4">
+                    <h4 class="font-bold text-sm text-charcoal-900 mb-2">What should I bring?</h4>
+                    <p class="text-xs text-stone-600">Please bring all relevant documents (Deeds, Notices, Contracts) and a valid photo ID.</p>
+                </div>
+                <div class="border border-stone-200 p-4">
+                    <h4 class="font-bold text-sm text-charcoal-900 mb-2">Can I reschedule?</h4>
+                    <p class="text-xs text-stone-600">Yes, please notify us at least 24 hours in advance to reschedule without penalty.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-8 px-6 bg-charcoal-900 text-stone-400 text-center text-[10px] uppercase tracking-widest">
+        <p>Your privacy is paramount. All information submitted via this form is encrypted and strictly confidential.</p>
+    </section>
+
+    <section class="h-64 bg-stone-200 relative grayscale">
+        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3651.0826458564243!2d90.4137563154315!3d23.77974998457495!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3755c7847b2b6c93%3A0x8922119c836a935!2sGulshan%201%2C%20Dhaka!5e0!3m2!1sen!2sbd!4v1626356781234!5m2!1sen!2sbd" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+        <div class="absolute bottom-4 left-1/2 transform -translate-x-1/2 bg-white px-6 py-2 shadow-lg text-xs font-bold text-charcoal-900 uppercase">
+            Motijheel C/A, Dhaka
+        </div>
+    </section>
+
+    <footer class="bg-charcoal-900 text-stone-400 pt-16 pb-8 border-t border-charcoal-800">
+        <div class="container mx-auto px-6 text-center text-xs">
+            <p>&copy; 2026 Lexicon Chambers. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // 1. Mobile Menu
+        document.getElementById('mobileBtn').addEventListener('click', () => {
+            document.getElementById('mobileMenu').classList.toggle('hidden');
+        });
+
+        // 2. Toggle Corporate Fields
+        function toggleClientFields() {
+            const type = document.querySelector('input[name="clientType"]:checked').value;
+            const fields = document.getElementById('corporateFields');
+            if(type === 'corporate') {
+                fields.classList.remove('hidden');
+            } else {
+                fields.classList.add('hidden');
+            }
+        }
+
+        // 3. Form Submit
+        document.getElementById('bookingForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            this.classList.add('hidden');
+            document.getElementById('successMsg').classList.remove('hidden');
+            // Scroll to success message
+            document.getElementById('successMsg').scrollIntoView({ behavior: 'smooth' });
+        });
+    </script>
+</body>
+</html>
